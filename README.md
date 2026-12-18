@@ -9,6 +9,19 @@
 - поле run_name является обязательным.
 - проверяет, что файлы не пустые.
 
+/upload_html - метод загрузки готового html-отчёта (прогоны без Allure, например Cucumber):
+- принимает ровно один файл: `*.html` (self-contained страница отчёта) или `*.tar.gz`
+  с ровно одним `*.html` внутри (посторонние файлы в архиве игнорируются с warning);
+- form-параметры: `stand` — обязательный; `description` — опциональный (до 512 символов);
+- сохраняет архив в бакет вечного хранения `html-reports-archive-bucket` и распакованную
+  страницу — в `html-reports-bucket` (TTL 30 дней, чистится ILM);
+- создаёт запись о прогоне: `status = no_data`, `start_date`/`end_date` = время приёма
+  отчёта (на экране отображается по Москве), `report_type = html`;
+- ответ зеркален `/upload`: `201` + `{"success": true, "run_id": ..., "message": "Файлы успешно загружены"}`;
+- лимит размера — 50 МБ на запрос;
+- ссылка на прогон: `http://<host>/reports/<run_id>`; если распакованная страница очищена
+  ILM, она автоматически восстанавливается из архива при открытии.
+
 ## Миграции
 ```bash
 flask db init
@@ -43,6 +56,19 @@ docker run --rm -v /var/run/docker.sock:/var/run/docker.sock aquasec/trivy image
 ```bash
 curl -X POST 'http://localhost:5000/upload' -F "files=@C:\Users\nekit\PycharmProjects\test_pets\allure-results\0477e9be-9f9a-4301-9792-784ae94c08bb-result.json"      -F "files=@C:\Users\nekit\PycharmProjects\test_pets\allure-results\3383fa62-dce1-4ac2-abc6-ead40f3f4b7a-attachment.txt" -F "files=@C:\Users\nekit\PycharmProjects\test_pets\allure-results\11327270-8aab-4d37-81b4-6488855be7f4-attachment.txt" -F "files=@C:\Users\nekit\PycharmProjects\test_pets\allure-results\a66c33e6-bb8c-4fa2-b268-0d47342c76a3-result.json" -F "files=@C:\Users\nekit\PycharmProjects\test_pets\allure-results\b33d1db4-fc93-460f-925e-e4e1535b0c9e-attachment.txt" -F "files=@C:\Users\nekit\PycharmProjects\test_pets\allure-results\ba852533-61b6-45f4-ae51-483aaedb8871-attachment.txt" -F "files=@C:\Users\nekit\PycharmProjects\test_pets\allure-results\d3c09ae1-4f16-400b-a70e-abfb701ea0de-container.json" -v
 ```
+Загрузка готового html-отчёта (отдельной страницей):
+```bash
+curl -X POST 'http://localhost:5000/upload_html' -F "files=@C:\path\to\cucumber-report.html" -F "stand=dev03" -F "description=Прогон cucumber" -v
+```
+Загрузка готового html-отчёта (tar.gz-архивом с одной html-страницей):
+```bash
+curl -X POST 'http://localhost:5000/upload_html' -F "files=@C:\path\to\report.tar.gz" -F "stand=dev03" -v
+```
+Ответ (и для /upload, и для /upload_html):
+```json
+{"success": true, "run_id": 42, "message": "Файлы успешно загружены"}
+```
+Ссылка на прогон: `http://<host>/reports/42`.
 ```bash
 export LANG=en_US.UTF-8
 cat > payload.json <<'JSON'
@@ -191,8 +217,9 @@ curl -i -X DELETE "http://localhost:5000/test_cases/<id>/attachments/<id_attachm
 ---
 
 ### TestResult
-- `id`, `run_name`, `start_date`, `end_date`, `status`, `created_at`, `is_deleted`  
+- `id`, `run_name`, `start_date`, `end_date`, `stand`, `description`, `status`, `report_type`, `created_at`, `is_deleted`  
 - Хранит метаданные прогонов тестов (используется в `reports/UI`).
+- `report_type`: `allure` (по умолчанию) или `html` (готовый html-отчёт, загружается через `POST /upload_html`).
 
 ---
 

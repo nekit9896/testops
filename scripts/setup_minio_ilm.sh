@@ -1,13 +1,17 @@
 #!/bin/sh
 #
-# Разовый скрипт настройки MinIO ILM для allure-reports-bucket.
+# Разовый скрипт настройки MinIO ILM для бакетов с готовыми отчётами:
+# allure-reports-bucket и html-reports-bucket.
 # Запускается вручную один раз с хоста, где развернут
 #
 # Зачем:
-#   HTML-отчёты Allure весят десятки мегабайт. Без TTL бакет allure-reports-bucket
-#   забивает диск. Правило ILM говорит MinIO самому физически удалять объект,
+#   HTML-отчёты весят десятки мегабайт. Без TTL бакеты с готовыми страницами
+#   забивают диск. Правило ILM говорит MinIO самому физически удалять объект,
 #   когда с момента загрузки прошло 30 дней.
-#   allure-results-bucket не трогаем: из него отчёт можно сгенерировать снова.
+#   allure-results-bucket и html-reports-archive-bucket не трогаем:
+#   из первого отчёт можно сгенерировать снова, второй — вечное хранение
+#   tar.gz-архивов html-отчётов (распакованная страница восстанавливается
+#   из архива автоматически при открытии отчёта).
 #
 # Почему docker run, а не exec в flask_app:
 #   В образе приложения нет бинаря mc. Одноразовый контейнер minio/mc
@@ -20,11 +24,15 @@
 #   3. mc alias set - сохраняет URL и ключи как профиль "local".
 #   4. mc mb --ignore-existing - создаёт бакет, если его ещё нет
 #      (после инцидента reports-bucket мог исчезнуть).
-#   5. mc ilm rule add --expire-days 30 - вешает правило удаления HTML старше 30 дней.
+#   5. mc ilm rule add --expire-days 30 - вешает правило удаления HTML старше
+#      30 дней на allure-reports-bucket и html-reports-bucket.
 #   6. mc ilm rule ls - печатает правила, чтобы проверить, что запись появилась.
 #
-# После успеха правило живёт в MinIO. Повторять скрипт не нужно: повторный
-# ilm rule add может добавить второе такое же правило.
+# После успеха правила живут в MinIO. Повторять скрипт не нужно: повторный
+# ilm rule add может добавить второе такое же правило. Если скрипт уже
+# запускался до появления html-бакетов — повторный запуск задублирует
+# правило allure-reports-bucket (для TTL безвредно, но мусорно);
+# при желании просто можно закомментировать allure-строки перед запуском.
 #
 # Запуск:
 #   sh scripts/setup_minio_ilm.sh
@@ -56,5 +64,9 @@ docker run --rm --network "$NETWORK" \
     mc alias set local http://${MINIO_HOST} \"\$MINIO_ROOT_USER\" \"\$MINIO_ROOT_PASSWORD\" &&
     mc mb local/allure-reports-bucket --ignore-existing &&
     mc ilm rule add local/allure-reports-bucket --expire-days 30 &&
-    mc ilm rule ls local/allure-reports-bucket
+    mc mb local/html-reports-archive-bucket --ignore-existing &&
+    mc mb local/html-reports-bucket --ignore-existing &&
+    mc ilm rule add local/html-reports-bucket --expire-days 30 &&
+    mc ilm rule ls local/allure-reports-bucket &&
+    mc ilm rule ls local/html-reports-bucket
   "
