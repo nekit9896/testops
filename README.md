@@ -10,17 +10,41 @@
 - проверяет, что файлы не пустые.
 
 /upload_html - метод загрузки готового html-отчёта (прогоны без Allure, например Cucumber):
-- принимает ровно один файл: `*.html` (self-contained страница отчёта) или `*.tar.gz`
-  с ровно одним `*.html` внутри (посторонние файлы в архиве игнорируются с warning);
-- form-параметры: `stand` — обязательный; `description` — опциональный (до 512 символов);
+- принимает ровно один файл: `*.tar.gz` с ровно одним `*.html` внутри (основной формат)
+  или `*.html` (self-contained страница отчёта — сервер упакует её в tar.gz сам);
+  посторонние файлы в архиве игнорируются с warning;
+- form-параметры:
+  - `stand` — обязательный;
+  - `description` — опциональный (до 512 символов);
+  - `start_time`, `end_time` — опциональные даты ISO 8601 с таймзоной (`Z` или `±HH:MM`);
+    отсутствуют → время приёма отчёта; не парсятся / без таймзоны / `start_time > end_time` → `400`;
+  - `status` — опциональный итоговый статус прогона (`passed`, `failed`, `broken`, `skipped`,
+    `undefined`, `pending`, `ambiguous`, `no_data`); отсутствует или неизвестное значение →
+    `no_data` + warning в ответе;
+  - `passed_count`, `failed_count`, `broken_count`, `skipped_count`, `undefined_count`,
+    `pending_count`, `ambiguous_count` — опциональные неотрицательные целые счётчики
+    сценариев по статусам; нечисловые/отрицательные → `400`;
 - сохраняет архив в бакет вечного хранения `html-reports-archive-bucket` и распакованную
   страницу — в `html-reports-bucket` (TTL 30 дней, чистится ILM);
-- создаёт запись о прогоне: `status = no_data`, `start_date`/`end_date` = время приёма
-  отчёта (на экране отображается по Москве), `report_type = html`;
+- создаёт запись о прогоне: `report_type = html`, `run_name = run_{id}_{дата}`;
+  даты хранятся в UTC, на экране отображаются по Москве;
 - ответ зеркален `/upload`: `201` + `{"success": true, "run_id": ..., "message": "Файлы успешно загружены"}`;
+  при наличии предупреждений добавляется поле `"warnings": ["..."]`;
 - лимит размера — 50 МБ на запрос;
 - ссылка на прогон: `http://<host>/reports/<run_id>`; если распакованная страница очищена
   ILM, она автоматически восстанавливается из архива при открытии.
+
+#### Спецификация для команды html-отчётов (извлечение из Cucumber JSON)
+
+Команда генерирует Cucumber JSON (форматтер `json`) и извлекает из него параметры:
+
+- `start_time` = `min(start_timestamp)` по всем сценариям всех features;
+- `end_time` = `max(start_timestamp + Σ duration по steps + after/before хукам)`;
+  `duration` в Cucumber JSON — в наносекундах;
+- `status` = итоговый статус прогона, приоритет:
+  `failed > ambiguous > undefined > pending > skipped > passed`;
+- счётчики `*_count` = количество сценариев по каждому статусу;
+- `stand` — стенд прогона; `description` — произвольное описание (опционально).
 
 ## Миграции
 ```bash
@@ -56,13 +80,22 @@ docker run --rm -v /var/run/docker.sock:/var/run/docker.sock aquasec/trivy image
 ```bash
 curl -X POST 'http://localhost:5000/upload' -F "files=@C:\Users\nekit\PycharmProjects\test_pets\allure-results\0477e9be-9f9a-4301-9792-784ae94c08bb-result.json"      -F "files=@C:\Users\nekit\PycharmProjects\test_pets\allure-results\3383fa62-dce1-4ac2-abc6-ead40f3f4b7a-attachment.txt" -F "files=@C:\Users\nekit\PycharmProjects\test_pets\allure-results\11327270-8aab-4d37-81b4-6488855be7f4-attachment.txt" -F "files=@C:\Users\nekit\PycharmProjects\test_pets\allure-results\a66c33e6-bb8c-4fa2-b268-0d47342c76a3-result.json" -F "files=@C:\Users\nekit\PycharmProjects\test_pets\allure-results\b33d1db4-fc93-460f-925e-e4e1535b0c9e-attachment.txt" -F "files=@C:\Users\nekit\PycharmProjects\test_pets\allure-results\ba852533-61b6-45f4-ae51-483aaedb8871-attachment.txt" -F "files=@C:\Users\nekit\PycharmProjects\test_pets\allure-results\d3c09ae1-4f16-400b-a70e-abfb701ea0de-container.json" -v
 ```
-Загрузка готового html-отчёта (отдельной страницей):
+Загрузка готового html-отчёта (tar.gz-архивом с одной html-страницей — основной формат):
 ```bash
-curl -X POST 'http://localhost:5000/upload_html' -F "files=@C:\path\to\cucumber-report.html" -F "stand=dev03" -F "description=Прогон cucumber" -v
+curl -X POST 'http://localhost:5000/upload_html' \
+  -F "files=@C:\path\to\report.tar.gz" \
+  -F "stand=dev03" \
+  -F "description=Прогон cucumber" \
+  -F "start_time=2026-12-18T07:40:00.164Z" \
+  -F "end_time=2026-12-18T07:45:00.000Z" \
+  -F "status=failed" \
+  -F "passed_count=2" -F "failed_count=3" -F "skipped_count=0" \
+  -F "undefined_count=0" -F "pending_count=0" -F "ambiguous_count=0" \
+  -v
 ```
-Загрузка готового html-отчёта (tar.gz-архивом с одной html-страницей):
+Загрузка готового html-отчёта (отдельной страницей — сервер упакует её в tar.gz сам):
 ```bash
-curl -X POST 'http://localhost:5000/upload_html' -F "files=@C:\path\to\report.tar.gz" -F "stand=dev03" -v
+curl -X POST 'http://localhost:5000/upload_html' -F "files=@C:\path\to\cucumber-report.html" -F "stand=dev03" -v
 ```
 Ответ (и для /upload, и для /upload_html):
 ```json

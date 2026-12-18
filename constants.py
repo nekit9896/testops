@@ -68,9 +68,37 @@ STATUS_BROKEN = "broken"
 STATUS_SKIPPED = "skipped"
 STATUS_DESELECTED = "deselected"
 
+# Статусы Cucumber (допустимы как итоговый статус html-прогона)
+STATUS_UNDEFINED = "undefined"
+STATUS_PENDING = "pending"
+STATUS_AMBIGUOUS = "ambiguous"
+
 # Служебные статусы TestOps
 STATUS_NO_DATA = "no_data"
 LEGACY_STATUS_FAIL = "fail"  # устаревшее значение итогового статуса в БД
+
+# Допустимые значения итогового статуса прогона (для валидации API)
+ALLOWED_RUN_STATUSES = {
+    STATUS_PASSED,
+    STATUS_FAILED,
+    STATUS_BROKEN,
+    STATUS_SKIPPED,
+    STATUS_UNDEFINED,
+    STATUS_PENDING,
+    STATUS_AMBIGUOUS,
+    STATUS_NO_DATA,
+}
+
+# Поля счётчиков статусов в API и модели TestResult
+COUNT_PARAM_FIELDS = (
+    "passed_count",
+    "failed_count",
+    "broken_count",
+    "skipped_count",
+    "undefined_count",
+    "pending_count",
+    "ambiguous_count",
+)
 
 # Типы отчётов (TestResult.report_type)
 REPORT_TYPE_ALLURE = "allure"

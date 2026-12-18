@@ -128,26 +128,109 @@ def extract_single_html_from_archive(
     return html_bytes
 
 
+def parse_iso_datetime(value: str, param_name: str) -> datetime.datetime:
+    """
+    Парсит ISO 8601 дату с обязательной таймзоной (Z или ±HH:MM).
+
+    Возвращает naive UTC (хранение в UTC, отображение по МСК).
+    Некорректное значение или naive-строка без таймзоны - ошибка валидации.
+    """
+    raw = (value or "").strip()
+    if not raw:
+        raise UploadValidationError(
+            f"Параметр '{param_name}' пустой.",
+            code="invalid_datetime",
+        )
+    try:
+        parsed = datetime.datetime.fromisoformat(raw.replace("Z", "+00:00"))
+    except ValueError as error:
+        raise UploadValidationError(
+            f"Параметр '{param_name}' не является датой ISO 8601: {raw}",
+            code="invalid_datetime",
+        ) from error
+    if parsed.tzinfo is None:
+        raise UploadValidationError(
+            f"Параметр '{param_name}' должен содержать таймзону (Z или ±HH:MM): {raw}",
+            code="invalid_datetime",
+        )
+    return parsed.astimezone(datetime.timezone.utc).replace(tzinfo=None)
+
+
+def parse_counts(form) -> dict:
+    """
+    Парсит счётчики статусов из form (passed_count, failed_count, ...).
+
+    Каждый счётчик опционален; неотрицательное целое, иначе ошибка валидации.
+    """
+    counts = {}
+    for field in const.COUNT_PARAM_FIELDS:
+        raw = (form.get(field) or "").strip()
+        if not raw:
+            continue
+        try:
+            value = int(raw)
+        except ValueError as error:
+            raise UploadValidationError(
+                f"Параметр '{field}' должен быть целым числом: {raw}",
+                code="invalid_count",
+            ) from error
+        if value < 0:
+            raise UploadValidationError(
+                f"Параметр '{field}' не может быть отрицательным: {raw}",
+                code="invalid_count",
+            )
+        counts[field] = value
+    return counts
+
+
+def normalize_status(value: Optional[str]) -> Tuple[str, Optional[str]]:
+    """
+    Нормализует итоговый статус прогона.
+
+    Возвращает (статус, warning): пустое значение - no_data без warning,
+    неизвестное значение - no_data с warning для ответа API.
+    """
+    raw = (value or "").strip().lower()
+    if not raw:
+        return const.STATUS_NO_DATA, None
+    if raw in const.ALLOWED_RUN_STATUSES:
+        return raw, None
+    return (
+        const.STATUS_NO_DATA,
+        f"status '{value}' не распознан, сохранён как {const.STATUS_NO_DATA}",
+    )
+
+
 def create_html_test_result(
-    received_at: datetime.datetime, stand: str, description: Optional[str]
+    received_at: datetime.datetime,
+    stand: str,
+    description: Optional[str],
+    start_time: Optional[datetime.datetime] = None,
+    end_time: Optional[datetime.datetime] = None,
+    status: str = const.STATUS_NO_DATA,
+    counts: Optional[dict] = None,
 ) -> TestResult:
     """
     Создаёт запись TestResult для html-прогона.
 
     run_name генерируется 1-в-1 как в allure-flow: run_{id}_{дата}.
-    received_at — момент приёма отчёта в UTC (naive): на экране он
-    отображается по Москве.
+    received_at - момент приёма отчёта в UTC (naive): на экране он
+    отображается по Москве. start_time/end_time/status/counts - данные
+    от команды html-отчётов; при отсутствии - fallback на время приёма
+    и no_data.
     """
     new_result = create_temp_test_result()
     new_result.run_name = (
         f"run_{new_result.id}_{received_at.strftime(const.DB_DATE_FORMAT)}"
     )
-    new_result.status = const.STATUS_NO_DATA
-    new_result.start_date = received_at
-    new_result.end_date = received_at
+    new_result.status = status
+    new_result.start_date = start_time or received_at
+    new_result.end_date = end_time or received_at
     new_result.stand = stand
     new_result.description = description
     new_result.report_type = const.REPORT_TYPE_HTML
+    for field, value in (counts or {}).items():
+        setattr(new_result, field, value)
 
     try:
         db.session.commit()
@@ -169,7 +252,7 @@ def store_html_report(
 ) -> None:
     """
     Сохраняет архив в бакет вечного хранения и распакованную
-    html-страницу — во временный бакет.
+    html-страницу - во временный бакет.
     """
     minio_client.put_object(
         bucket_name=const.HTML_REPORTS_ARCHIVE_BUCKET_NAME,
@@ -239,7 +322,7 @@ def _is_html_results_archive(filename: str) -> bool:
 
 
 def _is_html_filename(filename: str) -> bool:
-    """Проверяет, что файл — html-страница."""
+    """Проверяет, что файл - html-страница."""
     return (filename or "").lower().endswith(const.HTML_EXTENSION)
 
 

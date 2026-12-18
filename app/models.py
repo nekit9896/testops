@@ -50,6 +50,9 @@ class TestResult(db.Model):
     failed_count = db.Column(db.Integer, nullable=True)
     broken_count = db.Column(db.Integer, nullable=True)
     skipped_count = db.Column(db.Integer, nullable=True)
+    undefined_count = db.Column(db.Integer, nullable=True)
+    pending_count = db.Column(db.Integer, nullable=True)
+    ambiguous_count = db.Column(db.Integer, nullable=True)
     created_at = db.Column(db.DateTime, default=sqlalchemy.func.now(), nullable=False)
     is_deleted = db.Column(db.Boolean, default=False)
 

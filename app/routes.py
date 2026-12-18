@@ -114,9 +114,17 @@ def upload_html_results():
       - files: ровно один файл — *.html (self-contained страница отчёта)
         или *.tar.gz с ровно одним *.html внутри;
       - stand: обязательный параметр;
-      - description: опциональный параметр (до 512 символов).
+      - description: опциональный параметр (до 512 символов);
+      - start_time / end_time: опциональные даты ISO 8601 с таймзоной
+        (Z или ±HH:MM); отсутствуют → время приёма отчёта;
+      - status: опциональный итоговый статус прогона; неизвестное значение →
+        no_data + warning в ответе;
+      - passed_count / failed_count / broken_count / skipped_count /
+        undefined_count / pending_count / ambiguous_count: опциональные
+        неотрицательные целые счётчики сценариев по статусам.
 
-    Ответ зеркален /upload: 201 + {"success", "run_id", "message"}.
+    Ответ зеркален /upload: 201 + {"success", "run_id", "message"},
+    при наличии предупреждений добавляется поле "warnings".
     """
     stand = (flask.request.form.get("stand") or "").strip()
     if not stand:
@@ -149,6 +157,25 @@ def upload_html_results():
 
     try:
         archive_bytes, html_bytes = html_help.validate_and_prepare_upload(files)
+
+        start_time_raw = (flask.request.form.get("start_time") or "").strip()
+        end_time_raw = (flask.request.form.get("end_time") or "").strip()
+        start_time = (
+            html_help.parse_iso_datetime(start_time_raw, "start_time")
+            if start_time_raw
+            else None
+        )
+        end_time = (
+            html_help.parse_iso_datetime(end_time_raw, "end_time")
+            if end_time_raw
+            else None
+        )
+        if start_time and end_time and start_time > end_time:
+            raise UploadValidationError(
+                "Параметр 'start_time' не может быть позже 'end_time'.",
+                code="invalid_datetime",
+            )
+        counts = html_help.parse_counts(flask.request.form)
     except UploadValidationError as exc:
         logger.warning(
             "Валидация загружаемого html-отчёта не пройдена",
@@ -166,8 +193,21 @@ def upload_html_results():
             400,
         )
 
+    status, status_warning = html_help.normalize_status(
+        flask.request.form.get("status")
+    )
+    warnings = [status_warning] if status_warning else []
+
     received_at = datetime.datetime.now(datetime.timezone.utc).replace(tzinfo=None)
-    new_result = html_help.create_html_test_result(received_at, stand, description)
+    new_result = html_help.create_html_test_result(
+        received_at,
+        stand,
+        description,
+        start_time=start_time,
+        end_time=end_time,
+        status=status,
+        counts=counts,
+    )
 
     try:
         html_help.store_html_report(new_result, archive_bytes, html_bytes)
@@ -177,13 +217,14 @@ def upload_html_results():
         )
         flask.abort(500, description="Не удалось сохранить html-отчёт")
 
-    response = flask.jsonify(
-        {
-            "success": True,
-            "run_id": new_result.id,
-            "message": "Файлы успешно загружены",
-        }
-    )
+    payload = {
+        "success": True,
+        "run_id": new_result.id,
+        "message": "Файлы успешно загружены",
+    }
+    if warnings:
+        payload["warnings"] = warnings
+    response = flask.jsonify(payload)
     response_code = 201
     logger.info("Html-отчёт успешно загружен", status_code=response_code)
     return response, response_code

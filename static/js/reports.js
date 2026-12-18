@@ -13,6 +13,8 @@ const TEST_STATUS = {
   SKIPPED: "skipped",
   NO_DATA: "no_data",
   PENDING: "pending",
+  UNDEFINED: "undefined",
+  AMBIGUOUS: "ambiguous",
   LEGACY_FAIL: "fail",
 };
 
@@ -21,6 +23,9 @@ const STATUS_BAR_COLORS = {
   [TEST_STATUS.FAILED]: "#fe5b3c",
   [TEST_STATUS.BROKEN]: "#fecf4b",
   [TEST_STATUS.SKIPPED]: "#ababab",
+  [TEST_STATUS.UNDEFINED]: "#f59e0b",
+  [TEST_STATUS.PENDING]: "#6495ed",
+  [TEST_STATUS.AMBIGUOUS]: "#ba68c8",
 };
 
 class ReportsPage {
@@ -33,7 +38,7 @@ class ReportsPage {
         nextCursor: null,
         prevCursor: null,
       };
-  
+
       // Конфигурация фильтров: какое имя параметра в query и какой ключ в ответе содержит значения.
       this.filterConfig = {
         stand: { param: "stand", responseKey: "stands" },
@@ -46,19 +51,19 @@ class ReportsPage {
       this.availableFilters = {
         stand: [],
       };
-  
+
       // Фильтры по дате
       this.dateFilters = {
         from: null,
         to: null,
       };
-  
+
       this.tableBody = document.getElementById("reports-body");
       this.message = document.getElementById("reports-message");
       this.loadingIndicator = document.getElementById("reports-loading");
       this.prevButton = document.getElementById("reports-prev");
       this.nextButton = document.getElementById("reports-next");
-  
+
       // Элементы фильтра по дате
       this.dateFromInput = document.getElementById("date-from");
       this.dateToInput = document.getElementById("date-to");
@@ -67,16 +72,16 @@ class ReportsPage {
       this.dateError = document.getElementById("date-error");
       this.dateTrigger = document.getElementById("date-filter-trigger");
       this.datePanel = document.getElementById("date-filter-panel");
-  
+
       this.filterControls = this.initFilterControls();
       this.dateCounter = document.getElementById("date-filter-counter");
       this.handleDocumentClick = this.handleDocumentClick.bind(this);
-  
+
       this.bindEvents();
       // Загружаем первую страницу (последние записи)
       this.loadPage();
     }
-  
+
     /**
      * Находит и собирает контролы управления фильтрами из DOM.
      *
@@ -91,13 +96,13 @@ class ReportsPage {
      */
     initFilterControls() {
       const controls = {};
-  
+
       Array.from(document.querySelectorAll("[data-filter-key]")).forEach((node) => {
         const key = node.dataset.filterKey;
         if (!key) {
           return;
         }
-  
+
         controls[key] = {
           container: node,
           toggle: node.querySelector("[data-filter-trigger]"),
@@ -107,7 +112,7 @@ class ReportsPage {
           counter: node.querySelector("[data-filter-counter]"),
           reset: node.querySelector("[data-filter-reset]"),
         };
-  
+
         // Отменяем всплытие внутри панели, чтобы клик по ней не закрывал панель
         if (controls[key].panel) {
           controls[key].panel.addEventListener("click", (event) => {
@@ -115,10 +120,10 @@ class ReportsPage {
           });
         }
       });
-  
+
       return controls;
     }
-  
+
     /**
      * Привязывает обработчики событий к элементам страницы:
      *  - кнопки пагинации
@@ -136,7 +141,7 @@ class ReportsPage {
           }
         });
       }
-  
+
       // "▼" — листаем к более старым записям
       if (this.nextButton) {
         this.nextButton.addEventListener("click", () => {
@@ -145,36 +150,36 @@ class ReportsPage {
           }
         });
       }
-  
+
       Object.keys(this.filterControls).forEach((key) => {
         const control = this.filterControls[key];
         if (!control) {
           return;
         }
-  
+
         if (control.toggle) {
           control.toggle.addEventListener("click", (event) => {
             event.stopPropagation();
             this.toggleFilterPanel(key);
           });
         }
-  
+
         if (control.apply) {
           control.apply.addEventListener("click", () => {
             this.handleFilterApply(key);
           });
         }
-  
+
         if (control.reset) {
           control.reset.addEventListener("click", () => {
             this.handleFilterReset(key);
           });
         }
       });
-  
+
       // Закрываем открытые панели при клике вне панелей
       document.addEventListener("click", this.handleDocumentClick);
-  
+
       // Обработчики для фильтров по дате
       if (this.dateTrigger && this.datePanel) {
         this.dateTrigger.addEventListener("click", (event) => {
@@ -192,19 +197,19 @@ class ReportsPage {
           }
         });
       }
-  
+
       if (this.dateApplyButton) {
         this.dateApplyButton.addEventListener("click", () => {
           this.handleDateFilterApply();
         });
       }
-  
+
       if (this.dateResetButton) {
         this.dateResetButton.addEventListener("click", () => {
           this.handleDateFilterReset();
         });
       }
-  
+
       // При нажатии Enter в полях даты — применить фильтр
       if (this.dateFromInput) {
         this.dateFromInput.addEventListener("keypress", (e) => {
@@ -221,30 +226,30 @@ class ReportsPage {
         });
       }
     }
-  
+
     /**
      * Валидирует и применяет фильтр по дате.
      */
     handleDateFilterApply() {
       const fromValue = this.dateFromInput ? this.dateFromInput.value : null;
       const toValue = this.dateToInput ? this.dateToInput.value : null;
-  
+
       // Скрываем предыдущую ошибку
       this.showDateError("");
-  
+
       // Валидация: дата "с" должна быть <= дате "до"
       if (fromValue && toValue && fromValue > toValue) {
         this.showDateError("Дата 'С' должна быть меньше или равна дате 'По'");
         return;
       }
-  
+
       this.dateFilters.from = fromValue || null;
       this.dateFilters.to = toValue || null;
       this.closeDatePanel();
       this.loadPage();
       this.updateDateCounter();
     }
-  
+
     /**
      * Сбрасывает фильтр по дате.
      */
@@ -256,11 +261,11 @@ class ReportsPage {
         this.dateToInput.value = "";
       }
       this.showDateError("");
-  
+
       const hadDateFilter = this.dateFilters.from || this.dateFilters.to;
       this.dateFilters.from = null;
       this.dateFilters.to = null;
-  
+
       if (hadDateFilter) {
         this.closeDatePanel();
         this.loadPage();
@@ -269,7 +274,7 @@ class ReportsPage {
         this.closeDatePanel();
       }
     }
-  
+
     /**
      * Показывает/скрывает сообщение об ошибке даты.
      */
@@ -285,7 +290,7 @@ class ReportsPage {
       this.dateError.textContent = text;
       this.dateError.classList.remove("hidden");
     }
-  
+
     handleDocumentClick(event) {
       // Закрыть панель дат, если клик вне
       if (this.datePanel && this.dateTrigger) {
@@ -293,19 +298,19 @@ class ReportsPage {
           this.closeDatePanel();
         }
       }
-  
+
       Object.keys(this.filterControls).forEach((key) => {
         const control = this.filterControls[key];
         if (!control || !control.container) {
           return;
         }
-  
+
         if (!control.container.contains(event.target)) {
           this.closeFilterPanel(key);
         }
       });
     }
-  
+
     toggleDatePanel() {
       if (!this.datePanel) return;
       const isOpen = !this.datePanel.classList.contains("hidden");
@@ -317,13 +322,13 @@ class ReportsPage {
         this.datePanel.classList.remove("hidden");
       }
     }
-  
+
     closeDatePanel() {
       if (this.datePanel) {
         this.datePanel.classList.add("hidden");
       }
     }
-  
+
     updateDateCounter() {
       if (!this.dateCounter) return;
       const hasFilter = Boolean(this.dateFilters.from || this.dateFilters.to);
@@ -335,7 +340,7 @@ class ReportsPage {
         this.dateCounter.classList.add("hidden");
       }
     }
-  
+
     /**
      * Переключает видимость панели фильтра (открыть/закрыть).
      *
@@ -347,7 +352,7 @@ class ReportsPage {
       if (!control || !control.panel) {
         return;
       }
-  
+
       const isOpen = !control.panel.classList.contains("hidden");
       // Закрываем другие панели
       Object.keys(this.filterControls).forEach((filterKey) => {
@@ -355,14 +360,14 @@ class ReportsPage {
           this.closeFilterPanel(filterKey);
         }
       });
-  
+
       if (isOpen) {
         this.closeFilterPanel(key);
       } else {
         control.panel.classList.remove("hidden");
       }
     }
-  
+
     /**
      * Закрывает панель конкретного фильтра.
      *
@@ -375,7 +380,7 @@ class ReportsPage {
         control.panel.classList.add("hidden");
       }
     }
-  
+
     /**
      * Применение фильтра — собирает выбранные значения чекбоксов и обновляет состояние фильтров.
      * После применения:
@@ -391,19 +396,19 @@ class ReportsPage {
       if (!control || !control.options) {
         return;
       }
-  
+
       const selectedValues = Array.from(
         control.options.querySelectorAll('input[type="checkbox"]')
       )
         .filter((input) => input.checked)
         .map((input) => input.value);
-  
+
       this.filters[key] = selectedValues;
       this.updateFilterCounters();
       this.closeFilterPanel(key);
       this.loadPage();
     }
-  
+
     /**
      * Сбрасывает фильтр: снимает все чекбоксы, обновляет счётчики и, если был выбор — перезагружает страницу.
      *
@@ -415,23 +420,23 @@ class ReportsPage {
       if (!control || !control.options) {
         return;
       }
-  
+
       control.options
         .querySelectorAll('input[type="checkbox"]')
         .forEach((input) => {
           input.checked = false;
         });
-  
+
       const hadSelection = (this.filters[key] || []).length > 0;
       this.filters[key] = [];
       this.updateFilterCounters();
       this.closeFilterPanel(key);
-  
+
       if (hadSelection) {
         this.loadPage();
       }
     }
-  
+
     /**
      * Показывает/скрывает индикатор загрузки и блокирует кнопки на время запроса.
      */
@@ -445,7 +450,7 @@ class ReportsPage {
         }
       });
     }
-  
+
     /**
      * Загружает очередную страницу отчётов.
      * cursor=null означает стартовую страницу (последние записи).
@@ -455,7 +460,7 @@ class ReportsPage {
       if (cursor) {
         params.append("cursor", cursor);
       }
-  
+
       Object.keys(this.filterConfig).forEach((key) => {
         const paramName = this.filterConfig[key].param;
         const selected = this.filters[key] || [];
@@ -463,7 +468,7 @@ class ReportsPage {
           params.append(paramName, value);
         });
       });
-  
+
       // Добавляем параметры фильтрации по дате
       if (this.dateFilters.from) {
         params.append("start_date_from", this.dateFilters.from);
@@ -471,10 +476,10 @@ class ReportsPage {
       if (this.dateFilters.to) {
         params.append("start_date_to", this.dateFilters.to);
       }
-  
+
       return params;
     }
-  
+
     /**
      * Загружает страницу отчётов с сервера и обновляет представление.
      *
@@ -496,7 +501,7 @@ class ReportsPage {
     async loadPage({ cursor = null, direction = "next" } = {}) {
       this.setLoading(true);
       const params = this.buildQueryParams({ cursor, direction });
-  
+
       try {
         const response = await fetch(`${this.dataUrl}?${params.toString()}`);
         if (!response.ok) {
@@ -522,14 +527,14 @@ class ReportsPage {
         this.setLoading(false);
       }
     }
-  
+
     /**
      * Сохраняет курсоры и актуализирует активность кнопок списка.
      */
     updateState({ next_cursor, prev_cursor, has_next, has_prev }) {
       this.state.nextCursor = next_cursor;
       this.state.prevCursor = prev_cursor;
-  
+
       if (this.nextButton) {
         this.nextButton.disabled = !has_next;
         this.nextButton.dataset.disabled = (!has_next).toString();
@@ -539,7 +544,7 @@ class ReportsPage {
         this.prevButton.dataset.disabled = (!has_prev).toString();
       }
     }
-  
+
     /**
      * Перерисовывает тело таблицы.
      * При пустом списке показываем дружелюбное сообщение.
@@ -547,16 +552,16 @@ class ReportsPage {
     updateAvailableFilters(filtersPayload) {
       const payload =
         filtersPayload && typeof filtersPayload === "object" ? filtersPayload : {};
-  
+
       Object.keys(this.filterConfig).forEach((key) => {
         const responseKey = this.filterConfig[key].responseKey;
         const valuesRaw = payload[responseKey];
         this.availableFilters[key] = Array.isArray(valuesRaw) ? valuesRaw : [];
       });
-  
+
       this.renderFilterOptions();
     }
-  
+
     /**
      * Рисует опции фильтра в панели (чекбоксы).
      * Если нет доступных значений — выводит подсказку.
@@ -569,14 +574,14 @@ class ReportsPage {
         if (!control || !control.options) {
           return;
         }
-  
+
         const values = this.availableFilters[key] || [];
         if (!values.length) {
           control.options.innerHTML =
             '<p class="text-xs text-gray-400">Нет доступных значений</p>';
           return;
         }
-  
+
         control.options.innerHTML = values
           .map((value, index) => {
             const safeValue = this.escapeHtml(value);
@@ -595,10 +600,10 @@ class ReportsPage {
           })
           .join("");
       });
-  
+
       this.updateFilterCounters();
     }
-  
+
     /**
      * Строит безопасный id для инпута фильтра, нормализуя значение.
      *
@@ -614,7 +619,7 @@ class ReportsPage {
         .replace(/(^-|-$)/g, "");
       return `filter-${key}-${normalized || index}`;
     }
-  
+
     /**
      * Обновляет видимые счётчики выбранных значений у каждого фильтра.
      *
@@ -626,7 +631,7 @@ class ReportsPage {
         if (!control || !control.counter) {
           return;
         }
-  
+
         const count = (this.filters[key] || []).length;
         control.counter.textContent = count ? String(count) : "";
         control.counter.classList.toggle("hidden", count === 0);
@@ -661,6 +666,15 @@ class ReportsPage {
         statusStyle = "color:#f97316;";
       } else if (statusValue === TEST_STATUS.SKIPPED) {
         statusClass = "text-gray-500";
+      } else if (statusValue === TEST_STATUS.UNDEFINED) {
+        statusClass = "";
+        statusStyle = "color:#f59e0b;";
+      } else if (statusValue === TEST_STATUS.PENDING) {
+        statusClass = "";
+        statusStyle = "color:#6495ed;";
+      } else if (statusValue === TEST_STATUS.AMBIGUOUS) {
+        statusClass = "";
+        statusStyle = "color:#ba68c8;";
       } else if (statusValue === TEST_STATUS.NO_DATA) {
         statusClass = "text-gray-400";
       }
@@ -704,6 +718,9 @@ class ReportsPage {
         { key: TEST_STATUS.FAILED, count: stats.failed || 0, label: TEST_STATUS.FAILED },
         { key: TEST_STATUS.BROKEN, count: stats.broken || 0, label: TEST_STATUS.BROKEN },
         { key: TEST_STATUS.SKIPPED, count: stats.skipped || 0, label: TEST_STATUS.SKIPPED },
+        { key: TEST_STATUS.UNDEFINED, count: stats.undefined || 0, label: TEST_STATUS.UNDEFINED },
+        { key: TEST_STATUS.PENDING, count: stats.pending || 0, label: TEST_STATUS.PENDING },
+        { key: TEST_STATUS.AMBIGUOUS, count: stats.ambiguous || 0, label: TEST_STATUS.AMBIGUOUS },
       ].filter((segment) => segment.count > 0);
 
       const totalCount = stats.total || segments.reduce((sum, segment) => sum + segment.count, 0);
@@ -775,12 +792,12 @@ class ReportsPage {
       if (!this.tableBody) {
         return;
       }
-  
+
       if (!items.length) {
         const emptyText = this.hasActiveFilters()
           ? "Ничего не найдено по выбранным фильтрам."
           : "Отчётов пока нет.";
-  
+
         this.tableBody.innerHTML = `
           <tr>
             <td colspan="5" class="px-4 py-6 text-center text-sm text-gray-500">
@@ -790,7 +807,7 @@ class ReportsPage {
         this.showMessage(emptyText, false);
         return;
       }
-  
+
       this.showMessage("", false);
       const rows = items
         .map((item) => {
@@ -798,17 +815,17 @@ class ReportsPage {
           const startDate = this.escapeHtml(this.formatLocalDate(item.start_date));
           const endDate = this.escapeHtml(this.formatLocalDate(item.end_date));
           const stand = this.escapeHtml(item.stand || "-");
-          const description = this.escapeHtml(item.description || "-");
+          const description = this.escapeHtml(item.description || "-")
           const statusCell = this.renderStatusCell(item);
 
           const timeCell =
-            `<div class="leading-tight">${startDate}</div>` +
-            `<div class="leading-tight text-xs text-gray-400">${endDate}</div>`;
+              `<div class="leading-tight">${startDate}</div>` +
+              `<div class="leading-tight text-xs text-gray-400">${endDate}</div>`;
 
           const descriptionCell = description === "-"
             ? `<span class="text-gray-400">-</span>`
             : `<div title="${description}" ` +
-                `style="display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;overflow-wrap:anywhere;word-break:break-word;">` +
+                `style="display: -webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;overflow-wrap:anywhere;word-break:break-word;">` +
                 `${description}` +
               `</div>`;
 
@@ -827,10 +844,10 @@ class ReportsPage {
           );
         })
         .join("");
-  
+
       this.tableBody.innerHTML = rows;
     }
-  
+
     /**
      * Проверяет, есть ли активные фильтры.
      */
@@ -841,7 +858,7 @@ class ReportsPage {
       const hasDateFilters = this.dateFilters.from || this.dateFilters.to;
       return hasStandardFilters || hasDateFilters;
     }
-  
+
     /**
      * Управляет строкой сообщения под заголовком (ошибки, пустой список и т.п.).
      */
@@ -859,7 +876,7 @@ class ReportsPage {
       this.message.classList.toggle("text-red-600", Boolean(isError));
       this.message.classList.toggle("text-gray-500", !isError);
     }
-  
+
     escapeHtml(value) {
       return String(value)
         .replace(/&/g, "&amp;")
@@ -868,7 +885,7 @@ class ReportsPage {
         .replace(/"/g, "&quot;")
         .replace(/'/g, "&#39;");
     }
-  
+
     /**
      * Форматирует ISO дату в локальный часовой пояс пользователя.
      * @param {string} isoDateString - дата в формате ISO (например "2025-12-11T12:30:00")
@@ -895,9 +912,7 @@ class ReportsPage {
         return isoDateString;
       }
     }
-  
   }
-
   // Явно публикуем класс в глобальную область для inline-инициализации в шаблоне.
   if (typeof window !== "undefined") {
     window.ReportsPage = ReportsPage;

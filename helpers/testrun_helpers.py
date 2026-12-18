@@ -19,14 +19,7 @@ import constants as const
 from app import db
 from app.clients import MinioClient
 from app.models import TestResult
-from helpers.allure_utils import (extract_description_from_environment_file,
-                                  extract_stand_from_environment_file,
-                                  repair_mojibake)
-from helpers.archive_utils import (UploadValidationError,
-                                   is_allure_payload_filename,
-                                   open_validated_tar_gz,
-                                   safe_extract_tar_gz_bytes,
-                                   validate_tar_gz_archive)
+from helpers import allure_utils, archive_utils
 from logger import init_logger
 
 RunStatusSignal = Literal["none", "failed", "broken"]
@@ -45,7 +38,7 @@ def validate_upload_files(files: Sequence[FileStorage]) -> None:
     for file in files:
         filename = file.filename or ""
         if not allowed_file(filename):
-            raise UploadValidationError(
+            raise archive_utils.UploadValidationError(
                 f"Недопустимый файл: {filename}",
                 code="invalid_file_type",
             )
@@ -54,26 +47,26 @@ def validate_upload_files(files: Sequence[FileStorage]) -> None:
         file.seek(0)
 
         if _is_allure_results_archive(filename):
-            validate_tar_gz_archive(file_content)
+            archive_utils.validate_tar_gz_archive(file_content)
             archive_filenames.append(filename)
-        elif is_allure_payload_filename(filename):
+        elif archive_utils.is_allure_payload_filename(filename):
             loose_payload_count += 1
 
     if archive_filenames:
         if len(archive_filenames) > 1:
-            raise UploadValidationError(
+            raise archive_utils.UploadValidationError(
                 "Ожидается один архив allure-results.tar.gz.",
                 code="multiple_archives",
             )
         if len(files) > len(archive_filenames):
-            raise UploadValidationError(
+            raise archive_utils.UploadValidationError(
                 "Смешанная загрузка архива и отдельных файлов не поддерживается.",
                 code="mixed_upload",
             )
         return
 
     if loose_payload_count == 0:
-        raise UploadValidationError(
+        raise archive_utils.UploadValidationError(
             "Не найдены файлы allure-results (*-result.json или *-container.json).",
             code="missing_allure_results",
         )
@@ -177,7 +170,7 @@ def _extract_stand_value(filename: str, file_content: bytes) -> Optional[str]:
         )
         return None
 
-    stand = extract_stand_from_environment_file(content_text) or None
+    stand = allure_utils.extract_stand_from_environment_file(content_text) or None
     return stand.strip() if stand else None
 
 
@@ -194,7 +187,9 @@ def _extract_description_value(filename: str, file_content: bytes) -> Optional[s
         )
         return None
 
-    description = extract_description_from_environment_file(content_text) or None
+    description = (
+        allure_utils.extract_description_from_environment_file(content_text) or None
+    )
     return description.strip() if description else None
 
 
@@ -205,7 +200,7 @@ def _is_allure_results_archive(filename: str) -> bool:
 
 def _extract_stand_from_archive(archive_bytes: bytes) -> Optional[str]:
     """Извлекает stand из environment.properties внутри tar.gz архива."""
-    tar = open_validated_tar_gz(archive_bytes)
+    tar = archive_utils.open_validated_tar_gz(archive_bytes)
     try:
         for member in tar.getmembers():
             if not member.isfile():
@@ -227,7 +222,7 @@ def _extract_stand_from_archive(archive_bytes: bytes) -> Optional[str]:
 
 def _extract_description_from_archive(archive_bytes: bytes) -> Optional[str]:
     """Извлекает description из environment.properties внутри tar.gz архива."""
-    tar = open_validated_tar_gz(archive_bytes)
+    tar = archive_utils.open_validated_tar_gz(archive_bytes)
     try:
         for member in tar.getmembers():
             if not member.isfile():
@@ -332,7 +327,7 @@ def _read_allure_json_from_archive(file: FileStorage) -> list[tuple[str, dict]]:
         raise ValueError("Архив пустой.")
 
     collected: list[tuple[str, dict]] = []
-    tar = open_validated_tar_gz(archive_bytes)
+    tar = archive_utils.open_validated_tar_gz(archive_bytes)
     try:
         for member in tar.getmembers():
             if not member.isfile():
@@ -470,7 +465,7 @@ def _empty_status_stats() -> Dict[str, int]:
 
 def _status_count_bucket(status: Optional[str]) -> str:
     """
-    Соотносит статус одного тест-кейса из Allure result.json к bucket для счётчиков шкалы.
+    Соотносит статус одного тест-кейса из allure-result к bucket для счетчиков шкалы
     """
     normalized = _normalize_status_value(status)
     if normalized is None:
@@ -484,7 +479,7 @@ def _status_count_bucket(status: Optional[str]) -> str:
     if normalized in {const.STATUS_SKIPPED, const.STATUS_DESELECTED}:
         return const.STATUS_SKIPPED
     logger.warning(
-        "Неизвестный статус теста в Allure result, учитываем как failed",
+        "Неизвестный статус теста при определении итогового прогона, учитываем как failed",
         status=status,
         normalized=normalized,
     )
@@ -498,7 +493,7 @@ def _increment_status_count(counts: Dict[str, int], status: Optional[str]) -> No
         counts[const.STATUS_STATS_TOTAL] += 1
     except Exception:
         logger.warning(
-            "Ошибка при подсчёте статуса теста, учитываем как failed",
+            "Ошибка при подсчете статусов теста, учитываем как failed",
             status=status,
             exc_info=True,
         )
@@ -883,18 +878,20 @@ def _format_datetime(value: Optional[datetime.datetime]) -> Optional[str]:
 def _serialize_test_result(result: TestResult) -> Dict[str, Any]:
     """Приводит TestResult к словарю для фронтенда."""
     status_stats = None
-    if result.passed_count is not None:
-        passed = result.passed_count or 0
-        failed = result.failed_count or 0
-        broken = result.broken_count or 0
-        skipped = result.skipped_count or 0
+    counts = {
+        const.STATUS_PASSED: result.passed_count,
+        const.STATUS_FAILED: result.failed_count,
+        const.STATUS_BROKEN: result.broken_count,
+        const.STATUS_SKIPPED: result.skipped_count,
+        const.STATUS_UNDEFINED: result.undefined_count,
+        const.STATUS_PENDING: result.pending_count,
+        const.STATUS_AMBIGUOUS: result.ambiguous_count,
+    }
+    if any(value is not None for value in counts.values()):
         status_stats = {
-            const.STATUS_PASSED: passed,
-            const.STATUS_FAILED: failed,
-            const.STATUS_BROKEN: broken,
-            const.STATUS_SKIPPED: skipped,
-            const.STATUS_STATS_TOTAL: passed + failed + broken + skipped,
+            key: value for key, value in counts.items() if value is not None
         }
+        status_stats[const.STATUS_STATS_TOTAL] = sum(status_stats.values())
 
     return {
         "id": result.id,
@@ -1144,34 +1141,6 @@ def log_reports(results_present: bool) -> None:
         )
 
 
-def _repair_environment_properties(results_dir: str) -> None:
-    """
-    Восстанавливает mojibake (UTF-8 -> Latin-1) в environment.properties перед
-    генерацией allure-отчёта, чтобы раздел ENVIRONMENT отображался корректно.
-    """
-    for root, _, files in os.walk(results_dir):
-        for name in files:
-            if os.path.basename(name) != "environment.properties":
-                continue
-            file_path = os.path.join(root, name)
-            try:
-                with open(file_path, "r", encoding="utf-8") as env_file:
-                    content = env_file.read()
-                repaired = repair_mojibake(content)
-                if repaired != content:
-                    with open(file_path, "w", encoding="utf-8") as env_file:
-                        env_file.write(repaired)
-                    logger.info(
-                        "Восстановлен mojibake в environment.properties: %s",
-                        file_path,
-                    )
-            except Exception:
-                logger.exception(
-                    "Ошибка при восстановлении environment.properties: %s",
-                    file_path,
-                )
-
-
 def generate_and_upload_report(run_name: str) -> None:
     """
     Генерирует и загружает allure-report в MinIO.
@@ -1184,8 +1153,6 @@ def generate_and_upload_report(run_name: str) -> None:
         logger.info("Начало скачивания файлов из MinIO")
         download_allure_results(run_name, temp_dir)
         results_dir_for_generation = _resolve_allure_results_dir(temp_dir)
-
-        _repair_environment_properties(results_dir_for_generation)
 
         logger.info("Начало генерации allure-report")
         generate_allure_report(results_dir_for_generation, report_dir)
@@ -1269,7 +1236,9 @@ def download_allure_results(
             const.ALLURE_RESULTS_BUCKET_NAME, archive_object_name, archive_local_path
         )
         with open(archive_local_path, "rb") as archive_file:
-            safe_extract_tar_gz_bytes(archive_file.read(), destination_dir)
+            archive_utils.safe_extract_tar_gz_bytes(
+                archive_file.read(), destination_dir
+            )
         try:
             os.remove(archive_local_path)
         except OSError:
