@@ -1,7 +1,7 @@
 """add report_type and cucumber counts to testrun_results
 
-Revision ID: 0003_add_report_type_to_testrun_results
-Revises: 0002_add_description_to_testrun_results
+Revision ID: 0003_add_report_type_to_testrun
+Revises: 0002_add_description_to_testrun
 Create Date: 2026-12-17 00:00:00.000000
 
 Добавляет колонки для прогонов (testrun_results):
@@ -14,8 +14,8 @@ Create Date: 2026-12-17 00:00:00.000000
 import sqlalchemy as sa
 from alembic import op
 
-revision = "0003_add_report_type_to_testrun_results"
-down_revision = "0002_add_description_to_testrun_results"
+revision = "0003_add_report_type_to_testrun"
+down_revision = "0002_add_description_to_testrun"
 branch_labels = None
 depends_on = None
 

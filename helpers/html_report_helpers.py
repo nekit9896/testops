@@ -254,6 +254,7 @@ def store_html_report(
     Сохраняет архив в бакет вечного хранения и распакованную
     html-страницу - во временный бакет.
     """
+    minio_client.ensure_bucket_exists(const.HTML_REPORTS_ARCHIVE_BUCKET_NAME)
     minio_client.put_object(
         bucket_name=const.HTML_REPORTS_ARCHIVE_BUCKET_NAME,
         object_name=_archive_object_name(result.run_name),
@@ -262,6 +263,7 @@ def store_html_report(
         content_type="application/gzip",
     )
 
+    minio_client.ensure_bucket_exists(const.HTML_REPORTS_BUCKET_NAME)
     minio_client.put_object(
         bucket_name=const.HTML_REPORTS_BUCKET_NAME,
         object_name=_html_object_name(result.run_name),
