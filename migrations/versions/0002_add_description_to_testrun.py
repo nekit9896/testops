@@ -1,6 +1,6 @@
 """add description column to testrun_results
 
-Revision ID: 0002_add_description_to_testrun_results
+Revision ID: 0002_add_description_to_testrun
 Revises: 0001_initial_schema
 Create Date: 2026-09-22 00:00:00.000000
 
@@ -12,7 +12,7 @@ DESCRIPTION — опциональный параметр, поэтому кол
 import sqlalchemy as sa
 from alembic import op
 
-revision = "0002_add_description_to_testrun_results"
+revision = "0002_add_description_to_testrun"
 down_revision = "0001_initial_schema"
 branch_labels = None
 depends_on = None

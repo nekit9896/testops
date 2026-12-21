@@ -15,6 +15,8 @@ ALLOWED_EXTENSIONS = {"html", "json", "txt", "properties"}
 ALLURE_REPORT_NAME = "index.html"
 ALLURE_RESULTS_ARCHIVE_NAME = "allure-results.tar.gz"
 ALLURE_RESULTS_ARCHIVE_SUFFIX = ".tar.gz"
+HTML_EXTENSION = ".html"
+HTML_REPORT_ARCHIVE_SUFFIX = ".tar.gz"
 
 # Gzip: сигнатура в начале файла (magic bytes) — первые байты, по которым
 # распознаётся формат. Для gzip это 0x1F 0x8B (стандарт RFC 1952).
@@ -33,6 +35,10 @@ LOG_BACKUP_COUNT: int = int(os.getenv("LOG_BACKUP_COUNT", "5"))
 # MinIO
 ALLURE_RESULTS_BUCKET_NAME = "allure-results-bucket"
 ALLURE_REPORTS_BUCKET_NAME = "allure-reports-bucket"
+# html-отчёты (не-Allure): tar.gz-архивы - вечное хранение
+HTML_REPORTS_ARCHIVE_BUCKET_NAME = "html-reports-archive-bucket"
+# html-отчёты (не-Allure): распакованные страницы - временный бакет (ILM TTL)
+HTML_REPORTS_BUCKET_NAME = "html-reports-bucket"
 ATTACHMENTS_BUCKET = "testcase-files-bucket"
 
 # Front
@@ -62,9 +68,41 @@ STATUS_BROKEN = "broken"
 STATUS_SKIPPED = "skipped"
 STATUS_DESELECTED = "deselected"
 
+# Статусы Cucumber (допустимы как итоговый статус html-прогона)
+STATUS_UNDEFINED = "undefined"
+STATUS_PENDING = "pending"
+STATUS_AMBIGUOUS = "ambiguous"
+
 # Служебные статусы TestOps
 STATUS_NO_DATA = "no_data"
 LEGACY_STATUS_FAIL = "fail"  # устаревшее значение итогового статуса в БД
+
+# Допустимые значения итогового статуса прогона (для валидации API)
+ALLOWED_RUN_STATUSES = {
+    STATUS_PASSED,
+    STATUS_FAILED,
+    STATUS_BROKEN,
+    STATUS_SKIPPED,
+    STATUS_UNDEFINED,
+    STATUS_PENDING,
+    STATUS_AMBIGUOUS,
+    STATUS_NO_DATA,
+}
+
+# Поля счётчиков статусов в API и модели TestResult
+COUNT_PARAM_FIELDS = (
+    "passed_count",
+    "failed_count",
+    "broken_count",
+    "skipped_count",
+    "undefined_count",
+    "pending_count",
+    "ambiguous_count",
+)
+
+# Типы отчётов (TestResult.report_type)
+REPORT_TYPE_ALLURE = "allure"
+REPORT_TYPE_HTML = "html"
 
 # Ключи объекта status_stats в API и при подсчёте
 STATUS_STATS_KEY = "status_stats"

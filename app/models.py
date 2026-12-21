@@ -6,6 +6,8 @@ from sqlalchemy.ext.associationproxy import association_proxy
 from sqlalchemy.orm import backref, relationship
 from werkzeug.utils import secure_filename
 
+import constants as const
+
 from . import db
 
 # tags association (plain table)
@@ -38,10 +40,19 @@ class TestResult(db.Model):
     stand = db.Column(db.String(128), nullable=True, index=True)
     description = db.Column(db.String(512), nullable=True)
     status = db.Column(db.String(50), nullable=False)
+    report_type = db.Column(
+        db.String(50),
+        nullable=False,
+        default=const.REPORT_TYPE_ALLURE,
+        server_default=const.REPORT_TYPE_ALLURE,
+    )
     passed_count = db.Column(db.Integer, nullable=True)
     failed_count = db.Column(db.Integer, nullable=True)
     broken_count = db.Column(db.Integer, nullable=True)
     skipped_count = db.Column(db.Integer, nullable=True)
+    undefined_count = db.Column(db.Integer, nullable=True)
+    pending_count = db.Column(db.Integer, nullable=True)
+    ambiguous_count = db.Column(db.Integer, nullable=True)
     created_at = db.Column(db.DateTime, default=sqlalchemy.func.now(), nullable=False)
     is_deleted = db.Column(db.Boolean, default=False)
 

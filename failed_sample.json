@@ -1,0 +1,1610 @@
+[
+  {
+    "line": 4,
+    "elements": [
+      {
+        "start_timestamp": "2026-12-18T07:40:00.164Z",
+        "line": 8,
+        "name": "Проверка группировки алармов для сообщений «Особо важные»",
+        "description": "",
+        "id": "проверка-группировки-алармов-для-сообщений-«особо-важные»--«важные»--«значительные»--«информационные»--«прочие».;проверка-группировки-алармов-для-сообщений-«особо-важные»",
+        "after": [
+          {
+            "result": {
+              "duration": 688604,
+              "status": "passed"
+            },
+            "match": {
+              "location": "test.steps.alarm_messages_steps.GroupingMessagesSteps.tearDown2()"
+            }
+          },
+          {
+            "result": {
+              "duration": 1281736,
+              "status": "passed"
+            },
+            "match": {
+              "location": "test.steps.statuses_сalculation.StatusesCalculationSteps.tearDown(io.cucumber.java.Scenario)"
+            }
+          }
+        ],
+        "type": "scenario",
+        "keyword": "Сценарий",
+        "steps": [
+          {
+            "result": {
+              "duration": 3762633,
+              "status": "passed"
+            },
+            "line": 9,
+            "name": "[группировка сообщений] пользователь \"dispatcher1\" имеет роль \"Управляющий диспетчер\"",
+            "match": {
+              "arguments": [
+                {
+                  "val": "\"dispatcher1\"",
+                  "offset": 37
+                },
+                {
+                  "val": "\"Управляющий диспетчер\"",
+                  "offset": 62
+                }
+              ],
+              "location": "test.steps.alarm_messages_steps.GroupingMessagesSteps.группировка_сообщений_пользователь_имеет_роль(java.lang.String,java.lang.String)"
+            },
+            "keyword": "Дано "
+          },
+          {
+            "result": {
+              "duration": 404658,
+              "status": "passed"
+            },
+            "line": 10,
+            "name": "[группировка сообщений] пользователь \"dispatcher1\" с зашифрованным паролем \"ENC(...)\"",
+            "match": {
+              "arguments": [
+                {
+                  "val": "\"dispatcher1\"",
+                  "offset": 37
+                },
+                {
+                  "val": "\"ENC(...)\"",
+                  "offset": 75
+                }
+              ],
+              "location": "test.steps.alarm_messages_steps.GroupingMessagesSteps.группировка_сообщений_пользователь_с_зашифрованным_паролем(java.lang.String,java.lang.String)"
+            },
+            "keyword": "Дано "
+          },
+          {
+            "result": {
+              "duration": 270606,
+              "status": "passed"
+            },
+            "line": 11,
+            "name": "[группировка сообщений] драйвер \"webdriver.gecko.driver\" расположен \"src\\\\main\\\\resources\\\\webdriver\\\\geckodriver.exe\"",
+            "match": {
+              "arguments": [
+                {
+                  "val": "\"webdriver.gecko.driver\"",
+                  "offset": 32
+                },
+                {
+                  "val": "\"src\\\\main\\\\resources\\\\webdriver\\\\geckodriver.exe\"",
+                  "offset": 68
+                }
+              ],
+              "location": "test.steps.alarm_messages_steps.GroupingMessagesSteps.группировка_сообщений_драйвер_расположен(java.lang.String,java.lang.String)"
+            },
+            "keyword": "Дано "
+          },
+          {
+            "result": {
+              "duration": 243954,
+              "status": "passed"
+            },
+            "line": 12,
+            "name": "[группировка сообщений] драйвер \"webdriver.gecko.driver\" для Linux расположен \"/data/autotest/webdriver/geckodriver\"",
+            "match": {
+              "arguments": [
+                {
+                  "val": "\"webdriver.gecko.driver\"",
+                  "offset": 32
+                },
+                {
+                  "val": "\"/data/autotest/webdriver/geckodriver\"",
+                  "offset": 78
+                }
+              ],
+              "location": "test.steps.alarm_messages_steps.GroupingMessagesSteps.группировка_сообщений_драйвер_для_linux_расположен(java.lang.String,java.lang.String)"
+            },
+            "keyword": "Дано "
+          },
+          {
+            "result": {
+              "duration": 9879548348,
+              "status": "passed"
+            },
+            "line": 13,
+            "name": "[группировка сообщений] устанавливаем второе окно для \"https://nginx.dev-03.scada.local/hmi-frontend-alarms/?noGrouping=false\"",
+            "match": {
+              "arguments": [
+                {
+                  "val": "\"https://nginx.dev-03.scada.local/hmi-frontend-alarms/?noGrouping=false\"",
+                  "offset": 54
+                }
+              ],
+              "location": "test.steps.alarm_messages_steps.GroupingMessagesSteps.группировка_сообщений_устанавливаем_второе_окно_для(java.lang.String)"
+            },
+            "keyword": "Дано "
+          },
+          {
+            "result": {
+              "duration": 2994379389,
+              "status": "passed"
+            },
+            "line": 14,
+            "name": "[группировка сообщений] устанавливаем первое окно для \"https://hmi-backend.dev-03.scada.local/tag-monitor.html\"",
+            "match": {
+              "arguments": [
+                {
+                  "val": "\"https://hmi-backend.dev-03.scada.local/tag-monitor.html\"",
+                  "offset": 54
+                }
+              ],
+              "location": "test.steps.alarm_messages_steps.GroupingMessagesSteps.группировка_сообщений_устанавливаем_первое_окно_для(java.lang.String)"
+            },
+            "keyword": "Дано "
+          },
+          {
+            "result": {
+              "duration": 2433796580,
+              "status": "passed"
+            },
+            "line": 15,
+            "name": "[группировка сообщений] сделана установка столбцов и их параметров",
+            "match": {
+              "location": "test.steps.alarm_messages_steps.GroupingMessagesSteps.группировка_сообщений_сделана_установка_столбцов_и_их_параметров(io.cucumber.datatable.DataTable)"
+            },
+            "rows": [
+              {
+                "cells": [
+                  "Кол.",
+                  "Время сигнала",
+                  "Время сообщения",
+                  "Важность",
+                  "Статус",
+                  "Защита / Объект",
+                  "Сообщение",
+                  "ДП",
+                  "МП",
+                  "ТУ",
+                  "ЛУ (НПС, РП)",
+                  "Объект",
+                  "ID сигнала",
+                  "Значение",
+                  "Квит.",
+                  "Время квитирования",
+                  "Автор",
+                  "АРМ",
+                  "Качество сигнала"
+                ]
+              },
+              {
+                "cells": [
+                  "true",
+                  "true",
+                  "true",
+                  "true",
+                  "true",
+                  "false",
+                  "true",
+                  "true",
+                  "true",
+                  "true",
+                  "true",
+                  "true",
+                  "true",
+                  "true",
+                  "false",
+                  "false",
+                  "false",
+                  "false",
+                  "true"
+                ]
+              }
+            ],
+            "keyword": "Дано "
+          },
+          {
+            "result": {
+              "duration": 19228007594,
+              "status": "passed"
+            },
+            "line": 18,
+            "name": "[группировка сообщений] сгенерировано 3 алармов с важностью \"Особо важные\" и качеством сигнала \"Хорошее\"",
+            "match": {
+              "arguments": [
+                {
+                  "val": "3",
+                  "offset": 38
+                },
+                {
+                  "val": "алармов",
+                  "offset": 40
+                },
+                {
+                  "val": "\"Особо важные\"",
+                  "offset": 60
+                },
+                {
+                  "val": "\"Хорошее\"",
+                  "offset": 95
+                }
+              ],
+              "location": "test.steps.alarm_messages_steps.GroupingMessagesSteps.группировка_сообщений_сгенерировано_алармов_с_важностью_и_качеством_сигнала(java.lang.Integer,java.lang.String,java.lang.String,java.lang.String)"
+            },
+            "keyword": "Когда "
+          },
+          {
+            "result": {
+              "duration": 42768383,
+              "status": "passed"
+            },
+            "line": 20,
+            "name": "[группировка сообщений] проверяем, что столбец «Кол.» больше \"1\"",
+            "match": {
+              "arguments": [
+                {
+                  "val": "\"1\"",
+                  "offset": 61
+                }
+              ],
+              "location": "test.steps.alarm_messages_steps.GroupingMessagesSteps.группировка_сообщений_проверяем_что_столбец_кол_больше(java.lang.String)"
+            },
+            "keyword": "Тогда "
+          },
+          {
+            "result": {
+              "duration": 38723654,
+              "status": "passed"
+            },
+            "line": 21,
+            "name": "[группировка сообщений] проверяем, что столбец «Важность» со значением \"Особо важные\"",
+            "match": {
+              "arguments": [
+                {
+                  "val": "\"Особо важные\"",
+                  "offset": 71
+                }
+              ],
+              "location": "test.steps.alarm_messages_steps.GroupingMessagesSteps.группировка_сообщений_проверяем_что_столбец_важность_со_значением(java.lang.String)"
+            },
+            "keyword": "И "
+          },
+          {
+            "result": {
+              "duration": 6953510871,
+              "status": "passed"
+            },
+            "line": 22,
+            "name": "[группировка сообщений] закрываем все ресурсы",
+            "match": {
+              "location": "test.steps.alarm_messages_steps.GroupingMessagesSteps.группировка_сообщений_закрываем_все_ресурсы()"
+            },
+            "keyword": "И "
+          }
+        ],
+        "tags": [
+          {
+            "name": "@events_log"
+          },
+          {
+            "name": "@grouping"
+          }
+        ]
+      },
+      {
+        "start_timestamp": "2026-12-18T07:40:41.791Z",
+        "line": 24,
+        "name": "Проверка группировки алармов для сообщений «Важные»",
+        "description": "",
+        "id": "проверка-группировки-алармов-для-сообщений-«особо-важные»--«важные»--«значительные»--«информационные»--«прочие».;проверка-группировки-алармов-для-сообщений-«важные»",
+        "after": [
+          {
+            "result": {
+              "duration": 6650911730,
+              "status": "passed"
+            },
+            "match": {
+              "location": "test.steps.alarm_messages_steps.GroupingMessagesSteps.tearDown2()"
+            }
+          },
+          {
+            "result": {
+              "duration": 153141,
+              "status": "passed"
+            },
+            "match": {
+              "location": "test.steps.statuses_сalculation.StatusesCalculationSteps.tearDown(io.cucumber.java.Scenario)"
+            }
+          }
+        ],
+        "type": "scenario",
+        "keyword": "Сценарий",
+        "steps": [
+          {
+            "result": {
+              "duration": 123510,
+              "status": "passed"
+            },
+            "line": 25,
+            "name": "[группировка сообщений] пользователь \"dispatcher1\" имеет роль \"Управляющий диспетчер\"",
+            "match": {
+              "arguments": [
+                {
+                  "val": "\"dispatcher1\"",
+                  "offset": 37
+                },
+                {
+                  "val": "\"Управляющий диспетчер\"",
+                  "offset": 62
+                }
+              ],
+              "location": "test.steps.alarm_messages_steps.GroupingMessagesSteps.группировка_сообщений_пользователь_имеет_роль(java.lang.String,java.lang.String)"
+            },
+            "keyword": "Дано "
+          },
+          {
+            "result": {
+              "duration": 60864,
+              "status": "passed"
+            },
+            "line": 26,
+            "name": "[группировка сообщений] пользователь \"dispatcher1\" с зашифрованным паролем \"ENC(...)\"",
+            "match": {
+              "arguments": [
+                {
+                  "val": "\"dispatcher1\"",
+                  "offset": 37
+                },
+                {
+                  "val": "\"ENC(...)\"",
+                  "offset": 75
+                }
+              ],
+              "location": "test.steps.alarm_messages_steps.GroupingMessagesSteps.группировка_сообщений_пользователь_с_зашифрованным_паролем(java.lang.String,java.lang.String)"
+            },
+            "keyword": "Дано "
+          },
+          {
+            "result": {
+              "duration": 51428,
+              "status": "passed"
+            },
+            "line": 27,
+            "name": "[группировка сообщений] драйвер \"webdriver.gecko.driver\" расположен \"src\\\\main\\\\resources\\\\webdriver\\\\geckodriver.exe\"",
+            "match": {
+              "arguments": [
+                {
+                  "val": "\"webdriver.gecko.driver\"",
+                  "offset": 32
+                },
+                {
+                  "val": "\"src\\\\main\\\\resources\\\\webdriver\\\\geckodriver.exe\"",
+                  "offset": 68
+                }
+              ],
+              "location": "test.steps.alarm_messages_steps.GroupingMessagesSteps.группировка_сообщений_драйвер_расположен(java.lang.String,java.lang.String)"
+            },
+            "keyword": "Дано "
+          },
+          {
+            "result": {
+              "duration": 77874,
+              "status": "passed"
+            },
+            "line": 28,
+            "name": "[группировка сообщений] драйвер \"webdriver.gecko.driver\" для Linux расположен \"/data/autotest/webdriver/geckodriver\"",
+            "match": {
+              "arguments": [
+                {
+                  "val": "\"webdriver.gecko.driver\"",
+                  "offset": 32
+                },
+                {
+                  "val": "\"/data/autotest/webdriver/geckodriver\"",
+                  "offset": 78
+                }
+              ],
+              "location": "test.steps.alarm_messages_steps.GroupingMessagesSteps.группировка_сообщений_драйвер_для_linux_расположен(java.lang.String,java.lang.String)"
+            },
+            "keyword": "Дано "
+          },
+          {
+            "result": {
+              "duration": 8157587946,
+              "status": "passed"
+            },
+            "line": 29,
+            "name": "[группировка сообщений] устанавливаем второе окно для \"https://nginx.dev-03.scada.local/hmi-frontend-alarms/?noGrouping=false\"",
+            "match": {
+              "arguments": [
+                {
+                  "val": "\"https://nginx.dev-03.scada.local/hmi-frontend-alarms/?noGrouping=false\"",
+                  "offset": 54
+                }
+              ],
+              "location": "test.steps.alarm_messages_steps.GroupingMessagesSteps.группировка_сообщений_устанавливаем_второе_окно_для(java.lang.String)"
+            },
+            "keyword": "Дано "
+          },
+          {
+            "result": {
+              "duration": 3066410020,
+              "status": "passed"
+            },
+            "line": 30,
+            "name": "[группировка сообщений] устанавливаем первое окно для \"https://hmi-backend.dev-03.scada.local/tag-monitor.html\"",
+            "match": {
+              "arguments": [
+                {
+                  "val": "\"https://hmi-backend.dev-03.scada.local/tag-monitor.html\"",
+                  "offset": 54
+                }
+              ],
+              "location": "test.steps.alarm_messages_steps.GroupingMessagesSteps.группировка_сообщений_устанавливаем_первое_окно_для(java.lang.String)"
+            },
+            "keyword": "Дано "
+          },
+          {
+            "result": {
+              "duration": 2338828813,
+              "status": "passed"
+            },
+            "line": 31,
+            "name": "[группировка сообщений] сделана установка столбцов и их параметров",
+            "match": {
+              "location": "test.steps.alarm_messages_steps.GroupingMessagesSteps.группировка_сообщений_сделана_установка_столбцов_и_их_параметров(io.cucumber.datatable.DataTable)"
+            },
+            "rows": [
+              {
+                "cells": [
+                  "Кол.",
+                  "Время сигнала",
+                  "Время сообщения",
+                  "Важность",
+                  "Статус",
+                  "Защита / Объект",
+                  "Сообщение",
+                  "ДП",
+                  "МП",
+                  "ТУ",
+                  "ЛУ (НПС, РП)",
+                  "Объект",
+                  "ID сигнала",
+                  "Значение",
+                  "Квит.",
+                  "Время квитирования",
+                  "Автор",
+                  "АРМ",
+                  "Качество сигнала"
+                ]
+              },
+              {
+                "cells": [
+                  "true",
+                  "true",
+                  "true",
+                  "true",
+                  "true",
+                  "false",
+                  "true",
+                  "true",
+                  "true",
+                  "true",
+                  "true",
+                  "true",
+                  "true",
+                  "true",
+                  "false",
+                  "false",
+                  "false",
+                  "false",
+                  "true"
+                ]
+              }
+            ],
+            "keyword": "Дано "
+          },
+          {
+            "result": {
+              "duration": 13688078673,
+              "status": "passed"
+            },
+            "line": 34,
+            "name": "[группировка сообщений] сгенерировано 3 алармов с важностью \"Важные\" и качеством сигнала \"Хорошее\"",
+            "match": {
+              "arguments": [
+                {
+                  "val": "3",
+                  "offset": 38
+                },
+                {
+                  "val": "алармов",
+                  "offset": 40
+                },
+                {
+                  "val": "\"Важные\"",
+                  "offset": 60
+                },
+                {
+                  "val": "\"Хорошее\"",
+                  "offset": 89
+                }
+              ],
+              "location": "test.steps.alarm_messages_steps.GroupingMessagesSteps.группировка_сообщений_сгенерировано_алармов_с_важностью_и_качеством_сигнала(java.lang.Integer,java.lang.String,java.lang.String,java.lang.String)"
+            },
+            "keyword": "Когда "
+          },
+          {
+            "result": {
+              "error_message": "Element should have exact text \"3\" {[data-row-index='0'][data-cell-column='counter']}\nElement: '<div class=\"_alarmCell_1c2fj_1 _colorChange_1c2fj_121\" data-cell-column=\"counter\" data-row-id=\"6a286a88-a4d8-4b5e-bf3f-b87ba3d5e60e\" data-row-index=\"0\">2</div>'\nActual value: text=\"2\"\nScreenshot: file:/data/autotest/build/reports/tests/1797579729094.0.png\nPage source: file:/data/autotest/build/reports/tests/1797579729094.0.html\nTimeout: 60 s.\n\tat com.codeborne.selenide.impl.WebElementSource.handleError(WebElementSource.java:148)\n\tat com.codeborne.selenide.impl.WebElementSource.checkConditionAndReturnElement(WebElementSource.java:126)\n\tat com.codeborne.selenide.impl.WebElementSource.checkCondition(WebElementSource.java:103)\n\tat com.codeborne.selenide.commands.Should.execute(Should.java:30)\n\tat com.codeborne.selenide.commands.Should.execute(Should.java:14)\n\tat com.codeborne.selenide.commands.Commands.execute(Commands.java:162)\n\tat com.codeborne.selenide.impl.SelenideElementProxy.dispatchAndRetry(SelenideElementProxy.java:134)\n\tat com.codeborne.selenide.impl.SelenideElementProxy.invoke(SelenideElementProxy.java:86)\n\tat jdk.proxy2/jdk.proxy2.$Proxy24.shouldHave(Unknown Source)\n\tat test.steps.alarm_messages_steps.GroupingMessagesPage.checkThatTheColumnIsEqualToTheValue(GroupingMessagesPage.java:755)\n\tat test.steps.alarm_messages_steps.GroupingMessagesSteps.группировка_сообщений_проверяем_что_столбец_кол_равен(GroupingMessagesSteps.java:82)\n\tat ✽.[группировка сообщений] проверяем, что столбец «Кол.» равен \"3\"(classpath:features/alarm-messages/grouping-messages.feature:35)\n",
+              "duration": 60274844177,
+              "status": "failed"
+            },
+            "line": 35,
+            "name": "[группировка сообщений] проверяем, что столбец «Кол.» равен \"3\"",
+            "match": {
+              "arguments": [
+                {
+                  "val": "\"3\"",
+                  "offset": 60
+                }
+              ],
+              "location": "test.steps.alarm_messages_steps.GroupingMessagesSteps.группировка_сообщений_проверяем_что_столбец_кол_равен(java.lang.String)"
+            },
+            "keyword": "Тогда "
+          },
+          {
+            "result": {
+              "duration": 39367,
+              "status": "skipped"
+            },
+            "line": 36,
+            "name": "[группировка сообщений] проверяем, что столбец «Кол.» больше \"1\"",
+            "match": {
+              "arguments": [
+                {
+                  "val": "\"1\"",
+                  "offset": 61
+                }
+              ],
+              "location": "test.steps.alarm_messages_steps.GroupingMessagesSteps.группировка_сообщений_проверяем_что_столбец_кол_больше(java.lang.String)"
+            },
+            "keyword": "Тогда "
+          },
+          {
+            "result": {
+              "duration": 18426,
+              "status": "skipped"
+            },
+            "line": 37,
+            "name": "[группировка сообщений] проверяем, что столбец «Важность» со значением \"Важные\"",
+            "match": {
+              "arguments": [
+                {
+                  "val": "\"Важные\"",
+                  "offset": 71
+                }
+              ],
+              "location": "test.steps.alarm_messages_steps.GroupingMessagesSteps.группировка_сообщений_проверяем_что_столбец_важность_со_значением(java.lang.String)"
+            },
+            "keyword": "И "
+          },
+          {
+            "result": {
+              "duration": 7335,
+              "status": "skipped"
+            },
+            "line": 38,
+            "name": "[группировка сообщений] закрываем все ресурсы",
+            "match": {
+              "location": "test.steps.alarm_messages_steps.GroupingMessagesSteps.группировка_сообщений_закрываем_все_ресурсы()"
+            },
+            "keyword": "И "
+          }
+        ],
+        "tags": [
+          {
+            "name": "@events_log"
+          },
+          {
+            "name": "@grouping"
+          }
+        ]
+      },
+      {
+        "start_timestamp": "2026-12-18T07:42:15.985Z",
+        "line": 40,
+        "name": "Проверка группировки алармов для сообщений «Значительные»",
+        "description": "",
+        "id": "проверка-группировки-алармов-для-сообщений-«особо-важные»--«важные»--«значительные»--«информационные»--«прочие».;проверка-группировки-алармов-для-сообщений-«значительные»",
+        "after": [
+          {
+            "result": {
+              "duration": 42643,
+              "status": "passed"
+            },
+            "match": {
+              "location": "test.steps.alarm_messages_steps.GroupingMessagesSteps.tearDown2()"
+            }
+          },
+          {
+            "result": {
+              "duration": 46122,
+              "status": "passed"
+            },
+            "match": {
+              "location": "test.steps.statuses_сalculation.StatusesCalculationSteps.tearDown(io.cucumber.java.Scenario)"
+            }
+          }
+        ],
+        "type": "scenario",
+        "keyword": "Сценарий",
+        "steps": [
+          {
+            "result": {
+              "duration": 91211,
+              "status": "passed"
+            },
+            "line": 41,
+            "name": "[группировка сообщений] пользователь \"dispatcher1\" имеет роль \"Управляющий диспетчер\"",
+            "match": {
+              "arguments": [
+                {
+                  "val": "\"dispatcher1\"",
+                  "offset": 37
+                },
+                {
+                  "val": "\"Управляющий диспетчер\"",
+                  "offset": 62
+                }
+              ],
+              "location": "test.steps.alarm_messages_steps.GroupingMessagesSteps.группировка_сообщений_пользователь_имеет_роль(java.lang.String,java.lang.String)"
+            },
+            "keyword": "Дано "
+          },
+          {
+            "result": {
+              "duration": 30616,
+              "status": "passed"
+            },
+            "line": 42,
+            "name": "[группировка сообщений] пользователь \"dispatcher1\" с зашифрованным паролем \"ENC(...)\"",
+            "match": {
+              "arguments": [
+                {
+                  "val": "\"dispatcher1\"",
+                  "offset": 37
+                },
+                {
+                  "val": "\"ENC(...)\"",
+                  "offset": 75
+                }
+              ],
+              "location": "test.steps.alarm_messages_steps.GroupingMessagesSteps.группировка_сообщений_пользователь_с_зашифрованным_паролем(java.lang.String,java.lang.String)"
+            },
+            "keyword": "Дано "
+          },
+          {
+            "result": {
+              "duration": 36670,
+              "status": "passed"
+            },
+            "line": 43,
+            "name": "[группировка сообщений] драйвер \"webdriver.gecko.driver\" расположен \"src\\\\main\\\\resources\\\\webdriver\\\\geckodriver.exe\"",
+            "match": {
+              "arguments": [
+                {
+                  "val": "\"webdriver.gecko.driver\"",
+                  "offset": 32
+                },
+                {
+                  "val": "\"src\\\\main\\\\resources\\\\webdriver\\\\geckodriver.exe\"",
+                  "offset": 68
+                }
+              ],
+              "location": "test.steps.alarm_messages_steps.GroupingMessagesSteps.группировка_сообщений_драйвер_расположен(java.lang.String,java.lang.String)"
+            },
+            "keyword": "Дано "
+          },
+          {
+            "result": {
+              "duration": 55213,
+              "status": "passed"
+            },
+            "line": 44,
+            "name": "[группировка сообщений] драйвер \"webdriver.gecko.driver\" для Linux расположен \"/data/autotest/webdriver/geckodriver\"",
+            "match": {
+              "arguments": [
+                {
+                  "val": "\"webdriver.gecko.driver\"",
+                  "offset": 32
+                },
+                {
+                  "val": "\"/data/autotest/webdriver/geckodriver\"",
+                  "offset": 78
+                }
+              ],
+              "location": "test.steps.alarm_messages_steps.GroupingMessagesSteps.группировка_сообщений_драйвер_для_linux_расположен(java.lang.String,java.lang.String)"
+            },
+            "keyword": "Дано "
+          },
+          {
+            "result": {
+              "duration": 8030308717,
+              "status": "passed"
+            },
+            "line": 45,
+            "name": "[группировка сообщений] устанавливаем второе окно для \"https://nginx.dev-03.scada.local/hmi-frontend-alarms/?noGrouping=false\"",
+            "match": {
+              "arguments": [
+                {
+                  "val": "\"https://nginx.dev-03.scada.local/hmi-frontend-alarms/?noGrouping=false\"",
+                  "offset": 54
+                }
+              ],
+              "location": "test.steps.alarm_messages_steps.GroupingMessagesSteps.группировка_сообщений_устанавливаем_второе_окно_для(java.lang.String)"
+            },
+            "keyword": "Дано "
+          },
+          {
+            "result": {
+              "duration": 2918695189,
+              "status": "passed"
+            },
+            "line": 46,
+            "name": "[группировка сообщений] устанавливаем первое окно для \"https://hmi-backend.dev-03.scada.local/tag-monitor.html\"",
+            "match": {
+              "arguments": [
+                {
+                  "val": "\"https://hmi-backend.dev-03.scada.local/tag-monitor.html\"",
+                  "offset": 54
+                }
+              ],
+              "location": "test.steps.alarm_messages_steps.GroupingMessagesSteps.группировка_сообщений_устанавливаем_первое_окно_для(java.lang.String)"
+            },
+            "keyword": "Дано "
+          },
+          {
+            "result": {
+              "duration": 2231784614,
+              "status": "passed"
+            },
+            "line": 47,
+            "name": "[группировка сообщений] сделана установка столбцов и их параметров",
+            "match": {
+              "location": "test.steps.alarm_messages_steps.GroupingMessagesSteps.группировка_сообщений_сделана_установка_столбцов_и_их_параметров(io.cucumber.datatable.DataTable)"
+            },
+            "rows": [
+              {
+                "cells": [
+                  "Кол.",
+                  "Время сигнала",
+                  "Время сообщения",
+                  "Важность",
+                  "Статус",
+                  "Защита / Объект",
+                  "Сообщение",
+                  "ДП",
+                  "МП",
+                  "ТУ",
+                  "ЛУ (НПС, РП)",
+                  "Объект",
+                  "ID сигнала",
+                  "Значение",
+                  "Квит.",
+                  "Время квитирования",
+                  "Автор",
+                  "АРМ",
+                  "Качество сигнала"
+                ]
+              },
+              {
+                "cells": [
+                  "true",
+                  "true",
+                  "true",
+                  "true",
+                  "true",
+                  "false",
+                  "true",
+                  "true",
+                  "true",
+                  "true",
+                  "true",
+                  "true",
+                  "true",
+                  "true",
+                  "false",
+                  "false",
+                  "false",
+                  "false",
+                  "true"
+                ]
+              }
+            ],
+            "keyword": "Дано "
+          },
+          {
+            "result": {
+              "duration": 19134201796,
+              "status": "passed"
+            },
+            "line": 50,
+            "name": "[группировка сообщений] сгенерировано 3 алармов с важностью \"Значительные\" и качеством сигнала \"Хорошее\"",
+            "match": {
+              "arguments": [
+                {
+                  "val": "3",
+                  "offset": 38
+                },
+                {
+                  "val": "алармов",
+                  "offset": 40
+                },
+                {
+                  "val": "\"Значительные\"",
+                  "offset": 60
+                },
+                {
+                  "val": "\"Хорошее\"",
+                  "offset": 95
+                }
+              ],
+              "location": "test.steps.alarm_messages_steps.GroupingMessagesSteps.группировка_сообщений_сгенерировано_алармов_с_важностью_и_качеством_сигнала(java.lang.Integer,java.lang.String,java.lang.String,java.lang.String)"
+            },
+            "keyword": "Когда "
+          },
+          {
+            "result": {
+              "duration": 37572167,
+              "status": "passed"
+            },
+            "line": 51,
+            "name": "[группировка сообщений] проверяем, что столбец «Кол.» равен \"3\"",
+            "match": {
+              "arguments": [
+                {
+                  "val": "\"3\"",
+                  "offset": 60
+                }
+              ],
+              "location": "test.steps.alarm_messages_steps.GroupingMessagesSteps.группировка_сообщений_проверяем_что_столбец_кол_равен(java.lang.String)"
+            },
+            "keyword": "Тогда "
+          },
+          {
+            "result": {
+              "duration": 31599593,
+              "status": "passed"
+            },
+            "line": 52,
+            "name": "[группировка сообщений] проверяем, что столбец «Кол.» больше \"1\"",
+            "match": {
+              "arguments": [
+                {
+                  "val": "\"1\"",
+                  "offset": 61
+                }
+              ],
+              "location": "test.steps.alarm_messages_steps.GroupingMessagesSteps.группировка_сообщений_проверяем_что_столбец_кол_больше(java.lang.String)"
+            },
+            "keyword": "Тогда "
+          },
+          {
+            "result": {
+              "duration": 35050420,
+              "status": "passed"
+            },
+            "line": 53,
+            "name": "[группировка сообщений] проверяем, что столбец «Важность» со значением \"Значительные\"",
+            "match": {
+              "arguments": [
+                {
+                  "val": "\"Значительные\"",
+                  "offset": 71
+                }
+              ],
+              "location": "test.steps.alarm_messages_steps.GroupingMessagesSteps.группировка_сообщений_проверяем_что_столбец_важность_со_значением(java.lang.String)"
+            },
+            "keyword": "И "
+          },
+          {
+            "result": {
+              "duration": 6712880542,
+              "status": "passed"
+            },
+            "line": 54,
+            "name": "[группировка сообщений] закрываем все ресурсы",
+            "match": {
+              "location": "test.steps.alarm_messages_steps.GroupingMessagesSteps.группировка_сообщений_закрываем_все_ресурсы()"
+            },
+            "keyword": "И "
+          }
+        ],
+        "tags": [
+          {
+            "name": "@events_log"
+          },
+          {
+            "name": "@grouping"
+          }
+        ]
+      },
+      {
+        "start_timestamp": "2026-12-18T07:42:55.134Z",
+        "line": 56,
+        "name": "Проверка группировки алармов для сообщений «Информационные»",
+        "description": "",
+        "id": "проверка-группировки-алармов-для-сообщений-«особо-важные»--«важные»--«значительные»--«информационные»--«прочие».;проверка-группировки-алармов-для-сообщений-«информационные»",
+        "after": [
+          {
+            "result": {
+              "duration": 6704143249,
+              "status": "passed"
+            },
+            "match": {
+              "location": "test.steps.alarm_messages_steps.GroupingMessagesSteps.tearDown2()"
+            }
+          },
+          {
+            "result": {
+              "duration": 165550,
+              "status": "passed"
+            },
+            "match": {
+              "location": "test.steps.statuses_сalculation.StatusesCalculationSteps.tearDown(io.cucumber.java.Scenario)"
+            }
+          }
+        ],
+        "type": "scenario",
+        "keyword": "Сценарий",
+        "steps": [
+          {
+            "result": {
+              "duration": 78232,
+              "status": "passed"
+            },
+            "line": 57,
+            "name": "[группировка сообщений] пользователь \"dispatcher1\" имеет роль \"Управляющий диспетчер\"",
+            "match": {
+              "arguments": [
+                {
+                  "val": "\"dispatcher1\"",
+                  "offset": 37
+                },
+                {
+                  "val": "\"Управляющий диспетчер\"",
+                  "offset": 62
+                }
+              ],
+              "location": "test.steps.alarm_messages_steps.GroupingMessagesSteps.группировка_сообщений_пользователь_имеет_роль(java.lang.String,java.lang.String)"
+            },
+            "keyword": "Дано "
+          },
+          {
+            "result": {
+              "duration": 25663,
+              "status": "passed"
+            },
+            "line": 58,
+            "name": "[группировка сообщений] пользователь \"dispatcher1\" с зашифрованным паролем \"ENC(...)\"",
+            "match": {
+              "arguments": [
+                {
+                  "val": "\"dispatcher1\"",
+                  "offset": 37
+                },
+                {
+                  "val": "\"ENC(...)\"",
+                  "offset": 75
+                }
+              ],
+              "location": "test.steps.alarm_messages_steps.GroupingMessagesSteps.группировка_сообщений_пользователь_с_зашифрованным_паролем(java.lang.String,java.lang.String)"
+            },
+            "keyword": "Дано "
+          },
+          {
+            "result": {
+              "duration": 29842,
+              "status": "passed"
+            },
+            "line": 59,
+            "name": "[группировка сообщений] драйвер \"webdriver.gecko.driver\" расположен \"src\\\\main\\\\resources\\\\webdriver\\\\geckodriver.exe\"",
+            "match": {
+              "arguments": [
+                {
+                  "val": "\"webdriver.gecko.driver\"",
+                  "offset": 32
+                },
+                {
+                  "val": "\"src\\\\main\\\\resources\\\\webdriver\\\\geckodriver.exe\"",
+                  "offset": 68
+                }
+              ],
+              "location": "test.steps.alarm_messages_steps.GroupingMessagesSteps.группировка_сообщений_драйвер_расположен(java.lang.String,java.lang.String)"
+            },
+            "keyword": "Дано "
+          },
+          {
+            "result": {
+              "duration": 53063,
+              "status": "passed"
+            },
+            "line": 60,
+            "name": "[группировка сообщений] драйвер \"webdriver.gecko.driver\" для Linux расположен \"/data/autotest/webdriver/geckodriver\"",
+            "match": {
+              "arguments": [
+                {
+                  "val": "\"webdriver.gecko.driver\"",
+                  "offset": 32
+                },
+                {
+                  "val": "\"/data/autotest/webdriver/geckodriver\"",
+                  "offset": 78
+                }
+              ],
+              "location": "test.steps.alarm_messages_steps.GroupingMessagesSteps.группировка_сообщений_драйвер_для_linux_расположен(java.lang.String,java.lang.String)"
+            },
+            "keyword": "Дано "
+          },
+          {
+            "result": {
+              "duration": 8064018607,
+              "status": "passed"
+            },
+            "line": 61,
+            "name": "[группировка сообщений] устанавливаем второе окно для \"https://nginx.dev-03.scada.local/hmi-frontend-alarms/?noGrouping=false\"",
+            "match": {
+              "arguments": [
+                {
+                  "val": "\"https://nginx.dev-03.scada.local/hmi-frontend-alarms/?noGrouping=false\"",
+                  "offset": 54
+                }
+              ],
+              "location": "test.steps.alarm_messages_steps.GroupingMessagesSteps.группировка_сообщений_устанавливаем_второе_окно_для(java.lang.String)"
+            },
+            "keyword": "Дано "
+          },
+          {
+            "result": {
+              "duration": 2719976785,
+              "status": "passed"
+            },
+            "line": 62,
+            "name": "[группировка сообщений] устанавливаем первое окно для \"https://hmi-backend.dev-03.scada.local/tag-monitor.html\"",
+            "match": {
+              "arguments": [
+                {
+                  "val": "\"https://hmi-backend.dev-03.scada.local/tag-monitor.html\"",
+                  "offset": 54
+                }
+              ],
+              "location": "test.steps.alarm_messages_steps.GroupingMessagesSteps.группировка_сообщений_устанавливаем_первое_окно_для(java.lang.String)"
+            },
+            "keyword": "Дано "
+          },
+          {
+            "result": {
+              "duration": 2186656349,
+              "status": "passed"
+            },
+            "line": 63,
+            "name": "[группировка сообщений] сделана установка столбцов и их параметров",
+            "match": {
+              "location": "test.steps.alarm_messages_steps.GroupingMessagesSteps.группировка_сообщений_сделана_установка_столбцов_и_их_параметров(io.cucumber.datatable.DataTable)"
+            },
+            "rows": [
+              {
+                "cells": [
+                  "Кол.",
+                  "Время сигнала",
+                  "Время сообщения",
+                  "Важность",
+                  "Статус",
+                  "Защита / Объект",
+                  "Сообщение",
+                  "ДП",
+                  "МП",
+                  "ТУ",
+                  "ЛУ (НПС, РП)",
+                  "Объект",
+                  "ID сигнала",
+                  "Значение",
+                  "Квит.",
+                  "Время квитирования",
+                  "Автор",
+                  "АРМ",
+                  "Качество сигнала"
+                ]
+              },
+              {
+                "cells": [
+                  "true",
+                  "true",
+                  "true",
+                  "true",
+                  "true",
+                  "false",
+                  "true",
+                  "true",
+                  "true",
+                  "true",
+                  "true",
+                  "true",
+                  "true",
+                  "true",
+                  "false",
+                  "false",
+                  "false",
+                  "false",
+                  "true"
+                ]
+              }
+            ],
+            "keyword": "Дано "
+          },
+          {
+            "result": {
+              "duration": 13508145557,
+              "status": "passed"
+            },
+            "line": 66,
+            "name": "[группировка сообщений] сгенерировано 3 алармов с важностью \"Информационные\" и качеством сигнала \"Хорошее\"",
+            "match": {
+              "arguments": [
+                {
+                  "val": "3",
+                  "offset": 38
+                },
+                {
+                  "val": "алармов",
+                  "offset": 40
+                },
+                {
+                  "val": "\"Информационные\"",
+                  "offset": 60
+                },
+                {
+                  "val": "\"Хорошее\"",
+                  "offset": 97
+                }
+              ],
+              "location": "test.steps.alarm_messages_steps.GroupingMessagesSteps.группировка_сообщений_сгенерировано_алармов_с_важностью_и_качеством_сигнала(java.lang.Integer,java.lang.String,java.lang.String,java.lang.String)"
+            },
+            "keyword": "Когда "
+          },
+          {
+            "result": {
+              "error_message": "Element should have exact text \"3\" {[data-row-index='0'][data-cell-column='counter']}\nElement: '<div class=\"_alarmCell_1c2fj_1 _colorChange_1c2fj_121\" data-cell-column=\"counter\" data-row-id=\"414ab757-c344-48bb-ac91-42470d479879\" data-row-index=\"0\">2</div>'\nActual value: text=\"2\"\nScreenshot: file:/data/autotest/build/reports/tests/1797579861810.1.png\nPage source: file:/data/autotest/build/reports/tests/1797579861810.1.html\nTimeout: 60 s.\n\tat com.codeborne.selenide.impl.WebElementSource.handleError(WebElementSource.java:148)\n\tat com.codeborne.selenide.impl.WebElementSource.checkConditionAndReturnElement(WebElementSource.java:126)\n\tat com.codeborne.selenide.impl.WebElementSource.checkCondition(WebElementSource.java:103)\n\tat com.codeborne.selenide.commands.Should.execute(Should.java:30)\n\tat com.codeborne.selenide.commands.Should.execute(Should.java:14)\n\tat com.codeborne.selenide.commands.Commands.execute(Commands.java:162)\n\tat com.codeborne.selenide.impl.SelenideElementProxy.dispatchAndRetry(SelenideElementProxy.java:134)\n\tat com.codeborne.selenide.impl.SelenideElementProxy.invoke(SelenideElementProxy.java:86)\n\tat jdk.proxy2/jdk.proxy2.$Proxy24.shouldHave(Unknown Source)\n\tat test.steps.alarm_messages_steps.GroupingMessagesPage.checkThatTheColumnIsEqualToTheValue(GroupingMessagesPage.java:755)\n\tat test.steps.alarm_messages_steps.GroupingMessagesSteps.группировка_сообщений_проверяем_что_столбец_кол_равен(GroupingMessagesSteps.java:82)\n\tat ✽.[группировка сообщений] проверяем, что столбец «Кол.» равен \"3\"(classpath:features/alarm-messages/grouping-messages.feature:67)\n",
+              "duration": 60338096892,
+              "status": "failed"
+            },
+            "line": 67,
+            "name": "[группировка сообщений] проверяем, что столбец «Кол.» равен \"3\"",
+            "match": {
+              "arguments": [
+                {
+                  "val": "\"3\"",
+                  "offset": 60
+                }
+              ],
+              "location": "test.steps.alarm_messages_steps.GroupingMessagesSteps.группировка_сообщений_проверяем_что_столбец_кол_равен(java.lang.String)"
+            },
+            "keyword": "Тогда "
+          },
+          {
+            "result": {
+              "duration": 40372,
+              "status": "skipped"
+            },
+            "line": 68,
+            "name": "[группировка сообщений] проверяем, что столбец «Кол.» больше \"1\"",
+            "match": {
+              "arguments": [
+                {
+                  "val": "\"1\"",
+                  "offset": 61
+                }
+              ],
+              "location": "test.steps.alarm_messages_steps.GroupingMessagesSteps.группировка_сообщений_проверяем_что_столбец_кол_больше(java.lang.String)"
+            },
+            "keyword": "Тогда "
+          },
+          {
+            "result": {
+              "duration": 8587,
+              "status": "skipped"
+            },
+            "line": 69,
+            "name": "[группировка сообщений] проверяем, что столбец «Важность» со значением \"Информационные\"",
+            "match": {
+              "arguments": [
+                {
+                  "val": "\"Информационные\"",
+                  "offset": 71
+                }
+              ],
+              "location": "test.steps.alarm_messages_steps.GroupingMessagesSteps.группировка_сообщений_проверяем_что_столбец_важность_со_значением(java.lang.String)"
+            },
+            "keyword": "И "
+          },
+          {
+            "result": {
+              "duration": 6976,
+              "status": "skipped"
+            },
+            "line": 70,
+            "name": "[группировка сообщений] закрываем все ресурсы",
+            "match": {
+              "location": "test.steps.alarm_messages_steps.GroupingMessagesSteps.группировка_сообщений_закрываем_все_ресурсы()"
+            },
+            "keyword": "И "
+          }
+        ],
+        "tags": [
+          {
+            "name": "@events_log"
+          },
+          {
+            "name": "@grouping"
+          }
+        ]
+      },
+      {
+        "start_timestamp": "2026-12-18T07:44:28.673Z",
+        "line": 72,
+        "name": "Проверка группировки алармов для сообщений «Прочие»",
+        "description": "",
+        "id": "проверка-группировки-алармов-для-сообщений-«особо-важные»--«важные»--«значительные»--«информационные»--«прочие».;проверка-группировки-алармов-для-сообщений-«прочие»",
+        "after": [
+          {
+            "result": {
+              "duration": 6721538896,
+              "status": "passed"
+            },
+            "match": {
+              "location": "test.steps.alarm_messages_steps.GroupingMessagesSteps.tearDown2()"
+            }
+          },
+          {
+            "result": {
+              "duration": 124665,
+              "status": "passed"
+            },
+            "match": {
+              "location": "test.steps.statuses_сalculation.StatusesCalculationSteps.tearDown(io.cucumber.java.Scenario)"
+            }
+          }
+        ],
+        "type": "scenario",
+        "keyword": "Сценарий",
+        "steps": [
+          {
+            "result": {
+              "duration": 86033,
+              "status": "passed"
+            },
+            "line": 73,
+            "name": "[группировка сообщений] пользователь \"dispatcher1\" имеет роль \"Управляющий диспетчер\"",
+            "match": {
+              "arguments": [
+                {
+                  "val": "\"dispatcher1\"",
+                  "offset": 37
+                },
+                {
+                  "val": "\"Управляющий диспетчер\"",
+                  "offset": 62
+                }
+              ],
+              "location": "test.steps.alarm_messages_steps.GroupingMessagesSteps.группировка_сообщений_пользователь_имеет_роль(java.lang.String,java.lang.String)"
+            },
+            "keyword": "Дано "
+          },
+          {
+            "result": {
+              "duration": 28456,
+              "status": "passed"
+            },
+            "line": 74,
+            "name": "[группировка сообщений] пользователь \"dispatcher1\" с зашифрованным паролем \"ENC(...)\"",
+            "match": {
+              "arguments": [
+                {
+                  "val": "\"dispatcher1\"",
+                  "offset": 37
+                },
+                {
+                  "val": "\"ENC(...)\"",
+                  "offset": 75
+                }
+              ],
+              "location": "test.steps.alarm_messages_steps.GroupingMessagesSteps.группировка_сообщений_пользователь_с_зашифрованным_паролем(java.lang.String,java.lang.String)"
+            },
+            "keyword": "Дано "
+          },
+          {
+            "result": {
+              "duration": 40948,
+              "status": "passed"
+            },
+            "line": 75,
+            "name": "[группировка сообщений] драйвер \"webdriver.gecko.driver\" расположен \"src\\\\main\\\\resources\\\\webdriver\\\\geckodriver.exe\"",
+            "match": {
+              "arguments": [
+                {
+                  "val": "\"webdriver.gecko.driver\"",
+                  "offset": 32
+                },
+                {
+                  "val": "\"src\\\\main\\\\resources\\\\webdriver\\\\geckodriver.exe\"",
+                  "offset": 68
+                }
+              ],
+              "location": "test.steps.alarm_messages_steps.GroupingMessagesSteps.группировка_сообщений_драйвер_расположен(java.lang.String,java.lang.String)"
+            },
+            "keyword": "Дано "
+          },
+          {
+            "result": {
+              "duration": 73051,
+              "status": "passed"
+            },
+            "line": 76,
+            "name": "[группировка сообщений] драйвер \"webdriver.gecko.driver\" для Linux расположен \"/data/autotest/webdriver/geckodriver\"",
+            "match": {
+              "arguments": [
+                {
+                  "val": "\"webdriver.gecko.driver\"",
+                  "offset": 32
+                },
+                {
+                  "val": "\"/data/autotest/webdriver/geckodriver\"",
+                  "offset": 78
+                }
+              ],
+              "location": "test.steps.alarm_messages_steps.GroupingMessagesSteps.группировка_сообщений_драйвер_для_linux_расположен(java.lang.String,java.lang.String)"
+            },
+            "keyword": "Дано "
+          },
+          {
+            "result": {
+              "duration": 8056858650,
+              "status": "passed"
+            },
+            "line": 77,
+            "name": "[группировка сообщений] устанавливаем второе окно для \"https://nginx.dev-03.scada.local/hmi-frontend-alarms/?noGrouping=false\"",
+            "match": {
+              "arguments": [
+                {
+                  "val": "\"https://nginx.dev-03.scada.local/hmi-frontend-alarms/?noGrouping=false\"",
+                  "offset": 54
+                }
+              ],
+              "location": "test.steps.alarm_messages_steps.GroupingMessagesSteps.группировка_сообщений_устанавливаем_второе_окно_для(java.lang.String)"
+            },
+            "keyword": "Дано "
+          },
+          {
+            "result": {
+              "duration": 3034624960,
+              "status": "passed"
+            },
+            "line": 78,
+            "name": "[группировка сообщений] устанавливаем первое окно для \"https://hmi-backend.dev-03.scada.local/tag-monitor.html\"",
+            "match": {
+              "arguments": [
+                {
+                  "val": "\"https://hmi-backend.dev-03.scada.local/tag-monitor.html\"",
+                  "offset": 54
+                }
+              ],
+              "location": "test.steps.alarm_messages_steps.GroupingMessagesSteps.группировка_сообщений_устанавливаем_первое_окно_для(java.lang.String)"
+            },
+            "keyword": "Дано "
+          },
+          {
+            "result": {
+              "duration": 2240621776,
+              "status": "passed"
+            },
+            "line": 79,
+            "name": "[группировка сообщений] сделана установка столбцов и их параметров",
+            "match": {
+              "location": "test.steps.alarm_messages_steps.GroupingMessagesSteps.группировка_сообщений_сделана_установка_столбцов_и_их_параметров(io.cucumber.datatable.DataTable)"
+            },
+            "rows": [
+              {
+                "cells": [
+                  "Кол.",
+                  "Время сигнала",
+                  "Время сообщения",
+                  "Важность",
+                  "Статус",
+                  "Защита / Объект",
+                  "Сообщение",
+                  "ДП",
+                  "МП",
+                  "ТУ",
+                  "ЛУ (НПС, РП)",
+                  "Объект",
+                  "ID сигнала",
+                  "Значение",
+                  "Квит.",
+                  "Время квитирования",
+                  "Автор",
+                  "АРМ",
+                  "Качество сигнала"
+                ]
+              },
+              {
+                "cells": [
+                  "true",
+                  "true",
+                  "true",
+                  "true",
+                  "true",
+                  "false",
+                  "true",
+                  "true",
+                  "true",
+                  "true",
+                  "true",
+                  "true",
+                  "true",
+                  "true",
+                  "false",
+                  "false",
+                  "false",
+                  "false",
+                  "true"
+                ]
+              }
+            ],
+            "keyword": "Дано "
+          },
+          {
+            "result": {
+              "duration": 13496969453,
+              "status": "passed"
+            },
+            "line": 82,
+            "name": "[группировка сообщений] сгенерировано 3 алармов с важностью \"Прочие\" и качеством сигнала \"Хорошее\"",
+            "match": {
+              "arguments": [
+                {
+                  "val": "3",
+                  "offset": 38
+                },
+                {
+                  "val": "алармов",
+                  "offset": 40
+                },
+                {
+                  "val": "\"Прочие\"",
+                  "offset": 60
+                },
+                {
+                  "val": "\"Хорошее\"",
+                  "offset": 89
+                }
+              ],
+              "location": "test.steps.alarm_messages_steps.GroupingMessagesSteps.группировка_сообщений_сгенерировано_алармов_с_важностью_и_качеством_сигнала(java.lang.Integer,java.lang.String,java.lang.String,java.lang.String)"
+            },
+            "keyword": "Когда "
+          },
+          {
+            "result": {
+              "error_message": "Element should have exact text \"3\" {[data-row-index='0'][data-cell-column='counter']}\nElement: '<div class=\"_alarmCell_1c2fj_1 _colorChange_1c2fj_121\" data-cell-column=\"counter\" data-row-id=\"0395bff7-f37f-4cf0-96bf-ca0323ae6d54\" data-row-index=\"0\">2</div>'\nActual value: text=\"2\"\nScreenshot: file:/data/autotest/build/reports/tests/1797579955536.2.png\nPage source: file:/data/autotest/build/reports/tests/1797579955536.2.html\nTimeout: 60 s.\n\tat com.codeborne.selenide.impl.WebElementSource.handleError(WebElementSource.java:148)\n\tat com.codeborne.selenide.impl.WebElementSource.checkConditionAndReturnElement(WebElementSource.java:126)\n\tat com.codeborne.selenide.impl.WebElementSource.checkCondition(WebElementSource.java:103)\n\tat com.codeborne.selenide.commands.Should.execute(Should.java:30)\n\tat com.codeborne.selenide.commands.Should.execute(Should.java:14)\n\tat com.codeborne.selenide.commands.Commands.execute(Commands.java:162)\n\tat com.codeborne.selenide.impl.SelenideElementProxy.dispatchAndRetry(SelenideElementProxy.java:134)\n\tat com.codeborne.selenide.impl.SelenideElementProxy.invoke(SelenideElementProxy.java:86)\n\tat jdk.proxy2/jdk.proxy2.$Proxy24.shouldHave(Unknown Source)\n\tat test.steps.alarm_messages_steps.GroupingMessagesPage.checkThatTheColumnIsEqualToTheValue(GroupingMessagesPage.java:755)\n\tat test.steps.alarm_messages_steps.GroupingMessagesSteps.группировка_сообщений_проверяем_что_столбец_кол_равен(GroupingMessagesSteps.java:82)\n\tat ✽.[группировка сообщений] проверяем, что столбец «Кол.» равен \"3\"(classpath:features/alarm-messages/grouping-messages.feature:83)\n",
+              "duration": 60250585582,
+              "status": "failed"
+            },
+            "line": 83,
+            "name": "[группировка сообщений] проверяем, что столбец «Кол.» равен \"3\"",
+            "match": {
+              "arguments": [
+                {
+                  "val": "\"3\"",
+                  "offset": 60
+                }
+              ],
+              "location": "test.steps.alarm_messages_steps.GroupingMessagesSteps.группировка_сообщений_проверяем_что_столбец_кол_равен(java.lang.String)"
+            },
+            "keyword": "Тогда "
+          },
+          {
+            "result": {
+              "duration": 38344,
+              "status": "skipped"
+            },
+            "line": 84,
+            "name": "[группировка сообщений] проверяем, что столбец «Кол.» больше \"1\"",
+            "match": {
+              "arguments": [
+                {
+                  "val": "\"1\"",
+                  "offset": 61
+                }
+              ],
+              "location": "test.steps.alarm_messages_steps.GroupingMessagesSteps.группировка_сообщений_проверяем_что_столбец_кол_больше(java.lang.String)"
+            },
+            "keyword": "Тогда "
+          },
+          {
+            "result": {
+              "duration": 23013,
+              "status": "skipped"
+            },
+            "line": 85,
+            "name": "[группировка сообщений] проверяем, что столбец «Важность» со значением \"Прочие\"",
+            "match": {
+              "arguments": [
+                {
+                  "val": "\"Прочие\"",
+                  "offset": 71
+                }
+              ],
+              "location": "test.steps.alarm_messages_steps.GroupingMessagesSteps.группировка_сообщений_проверяем_что_столбец_важность_со_значением(java.lang.String)"
+            },
+            "keyword": "И "
+          },
+          {
+            "result": {
+              "duration": 7512,
+              "status": "skipped"
+            },
+            "line": 86,
+            "name": "[группировка сообщений] закрываем все ресурсы",
+            "match": {
+              "location": "test.steps.alarm_messages_steps.GroupingMessagesSteps.группировка_сообщений_закрываем_все_ресурсы()"
+            },
+            "keyword": "И "
+          }
+        ],
+        "tags": [
+          {
+            "name": "@events_log"
+          },
+          {
+            "name": "@grouping"
+          }
+        ]
+      }
+    ],
+    "name": "Проверка группировки алармов для сообщений «Особо важные», «Важные», «Значительные», «Информационные», «Прочие».",
+    "description": "  Проверка делается на стенде VDC01-DIESGU-06.TN.TNGRP.RU\n  Проверяется сборка приложения Frontend \"Alarm View Service\"",
+    "id": "проверка-группировки-алармов-для-сообщений-«особо-важные»--«важные»--«значительные»--«информационные»--«прочие».",
+    "keyword": "Функционал",
+    "uri": "classpath:features/alarm-messages/grouping-messages.feature",
+    "tags": [
+      {
+        "name": "@events_log",
+        "type": "Tag",
+        "location": {
+          "line": 2,
+          "column": 1
+        }
+      },
+      {
+        "name": "@grouping",
+        "type": "Tag",
+        "location": {
+          "line": 3,
+          "column": 1
+        }
+      }
+    ]
+  }
+]

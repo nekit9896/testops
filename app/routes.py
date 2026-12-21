@@ -1,3 +1,4 @@
+import datetime
 import os
 from typing import List, Optional
 
@@ -6,6 +7,7 @@ from sqlalchemy.exc import DatabaseError
 from werkzeug.routing import BuildError
 
 import constants as const
+import helpers.html_report_helpers as html_help
 import helpers.testcase_attachment_helpers as attach_help
 import helpers.testcase_helpers as testcase_help
 import helpers.testcase_page_helpers as page_help
@@ -13,6 +15,7 @@ from app import db
 from app.clients import MinioClient
 from app.models import Attachment, TestCase, TestResult
 from helpers import testrun_helpers
+from helpers.archive_utils import UploadValidationError
 from logger import init_logger
 
 bp = flask.Blueprint("routes", __name__)
@@ -102,6 +105,131 @@ def upload_results():
     return response, response_code
 
 
+@bp.route("/upload_html", methods=["POST"])
+def upload_html_results():
+    """
+    API-метод для загрузки готового html-отчёта (не-Allure) и создания тестового запуска.
+
+    Контракт (multipart/form-data):
+      - files: ровно один файл — *.html (self-contained страница отчёта)
+        или *.tar.gz с ровно одним *.html внутри;
+      - stand: обязательный параметр;
+      - description: опциональный параметр (до 512 символов);
+      - start_time / end_time: опциональные даты ISO 8601 с таймзоной
+        (Z или ±HH:MM); отсутствуют → время приёма отчёта;
+      - status: опциональный итоговый статус прогона; неизвестное значение →
+        no_data + warning в ответе;
+      - passed_count / failed_count / broken_count / skipped_count /
+        undefined_count / pending_count / ambiguous_count: опциональные
+        неотрицательные целые счётчики сценариев по статусам.
+
+    Ответ зеркален /upload: 201 + {"success", "run_id", "message"},
+    при наличии предупреждений добавляется поле "warnings".
+    """
+    stand = (flask.request.form.get("stand") or "").strip()
+    if not stand:
+        return (
+            flask.jsonify(
+                {
+                    "success": False,
+                    "error": "stand_required",
+                    "message": "Параметр 'stand' обязателен",
+                }
+            ),
+            400,
+        )
+
+    description = (flask.request.form.get("description") or "").strip() or None
+    if description and len(description) > 512:
+        return (
+            flask.jsonify(
+                {
+                    "success": False,
+                    "error": "description_too_long",
+                    "message": "Описание не должно превышать 512 символов",
+                }
+            ),
+            400,
+        )
+
+    files = testrun_helpers.get_request_files()
+    testrun_helpers.check_files_size(files)
+
+    try:
+        archive_bytes, html_bytes = html_help.validate_and_prepare_upload(files)
+
+        start_time_raw = (flask.request.form.get("start_time") or "").strip()
+        end_time_raw = (flask.request.form.get("end_time") or "").strip()
+        start_time = (
+            html_help.parse_iso_datetime(start_time_raw, "start_time")
+            if start_time_raw
+            else None
+        )
+        end_time = (
+            html_help.parse_iso_datetime(end_time_raw, "end_time")
+            if end_time_raw
+            else None
+        )
+        if start_time and end_time and start_time > end_time:
+            raise UploadValidationError(
+                "Параметр 'start_time' не может быть позже 'end_time'.",
+                code="invalid_datetime",
+            )
+        counts = html_help.parse_counts(flask.request.form)
+    except UploadValidationError as exc:
+        logger.warning(
+            "Валидация загружаемого html-отчёта не пройдена",
+            error_code=exc.code,
+            message=exc.message,
+        )
+        return (
+            flask.jsonify(
+                {
+                    "success": False,
+                    "error": exc.code,
+                    "message": exc.message,
+                }
+            ),
+            400,
+        )
+
+    status, status_warning = html_help.normalize_status(
+        flask.request.form.get("status")
+    )
+    warnings = [status_warning] if status_warning else []
+
+    received_at = datetime.datetime.now(datetime.timezone.utc).replace(tzinfo=None)
+    new_result = html_help.create_html_test_result(
+        received_at,
+        stand,
+        description,
+        start_time=start_time,
+        end_time=end_time,
+        status=status,
+        counts=counts,
+    )
+
+    try:
+        html_help.store_html_report(new_result, archive_bytes, html_bytes)
+    except Exception:
+        logger.exception(
+            "Ошибка при сохранении html-отчёта в MinIO", run_id=new_result.id
+        )
+        flask.abort(500, description="Не удалось сохранить html-отчёт")
+
+    payload = {
+        "success": True,
+        "run_id": new_result.id,
+        "message": "Файлы успешно загружены",
+    }
+    if warnings:
+        payload["warnings"] = warnings
+    response = flask.jsonify(payload)
+    response_code = 201
+    logger.info("Html-отчёт успешно загружен", status_code=response_code)
+    return response, response_code
+
+
 @bp.route("/reports", methods=["GET"])
 def get_reports():
     """
@@ -154,6 +282,8 @@ def get_reports_data():
 def view_report(result_id: int):
     """
     Представление allure-report для определенного тестрана
+    Для прогонов с report_type='html' отдаётся готовая html-страница
+    (с восстановлением из архива) — см. helpers.html_report_helpers.
     Данный метод выполняет следующие операции:
     1. Извлекает объект TestResult из базы данных с использованием переданного result_id.
     2. Проверяет, существует ли запись и не помечена ли она как удаленная.
@@ -172,6 +302,12 @@ def view_report(result_id: int):
     # Проверка на существование и статус TestResult
     if not testrun or testrun.is_deleted:
         testrun_helpers.log_and_abort(result_id, testrun)
+
+    # Html-отчёт (не-Allure): отдаём готовую страницу из временного бакета,
+    # при необходимости восстанавливая её из архива
+    if testrun.report_type == const.REPORT_TYPE_HTML:
+        html_content = html_help.get_or_restore_html_report(testrun)
+        return flask.Response(html_content, mimetype="text/html")
 
     run_name = testrun.run_name
 
